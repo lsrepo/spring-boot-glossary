@@ -1,0 +1,2625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java &amp; Spring Boot Glossary</title>
+<style>
+:root {
+  --fg: rgb(0, 0, 0);
+  --bg: rgb(255, 255, 255);
+  --muted: rgb(90, 90, 90);
+  --link: rgb(0, 144, 192);
+  --code-bg: rgb(236, 240, 243);
+  --border: rgb(222, 224, 227);
+  --font-sans: -apple-system, "system-ui", "avenir next", avenir, "segoe ui",
+    "helvetica neue", helvetica, Cantarell, Ubuntu, roboto, noto, arial,
+    sans-serif;
+  --font-mono: Menlo, Consolas, Monaco, "Liberation Mono", "Lucida Console",
+    monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: rgba(255, 255, 255, 0.87);
+    --bg: rgb(34, 34, 34);
+    --muted: rgb(170, 170, 170);
+    --code-bg: rgb(66, 66, 66);
+    --border: rgb(68, 68, 68);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 20px 80px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.document {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.intro {
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.intro code {
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.search-box {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  margin: 0 0 32px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.search-box:focus {
+  outline: 2px solid var(--link);
+  outline-offset: -1px;
+}
+
+.term-count {
+  font-size: 13px;
+  color: var(--muted);
+  margin: -24px 0 24px;
+}
+
+dl.glossary {
+  margin: 0;
+}
+
+dl.glossary .term-entry {
+  margin: 28px 0 0;
+}
+
+dl.glossary .term-entry:first-child {
+  margin-top: 0;
+}
+
+dl.glossary dt {
+  font-weight: 700;
+  margin: 0;
+  scroll-margin-top: 20px;
+}
+
+dl.glossary dt .headerlink {
+  visibility: hidden;
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+dl.glossary dt:hover .headerlink {
+  visibility: visible;
+}
+
+dl.glossary dt:target {
+  background: var(--code-bg);
+}
+
+dl.glossary dd {
+  margin: 6px 0 0 30px;
+}
+
+dl.glossary dd p {
+  margin: 0 0 10px;
+}
+
+details.example {
+  margin: 10px 0 4px;
+}
+
+details.example summary {
+  cursor: pointer;
+  color: var(--link);
+  font-size: 14px;
+  user-select: none;
+}
+
+details.example summary:hover {
+  text-decoration: underline;
+}
+
+details.example pre {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  background: var(--code-bg);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+details.example pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.85em;
+}
+
+.term-entry.hidden {
+  display: none;
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+</style>
+</head>
+<body>
+<div class="document">
+  <h1>Java &amp; Spring Boot Glossary</h1>
+  <p class="intro">
+    Core terms you'll run into working with Java and Spring Boot, in the style of
+    <a href="https://docs.python.org/3/glossary.html">Python's glossary</a>.
+    Click <strong>Show example</strong> under any definition to expand a short code sample.
+  </p>
+
+  <input type="search" class="search-box" id="search" placeholder="Filter terms&hellip;" aria-label="Filter terms">
+  <p class="term-count"><span id="visible-count">150</span> of 150 terms</p>
+
+  <dl class="glossary" id="glossary">
+  <div class="term-entry" data-term="actuator">
+    <dt id="actuator">Actuator<a class="headerlink" href="#actuator" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Spring Boot Actuator is a <a href="#starter">starter</a> that exposes production-ready endpoints for monitoring and managing a running application — health, metrics, environment, and more — over HTTP or JMX. Auto-configuration registers each endpoint as a <a href="#bean">bean</a> once the dependency is present, and each one can be individually enabled, disabled, or secured through configuration.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="annotation">
+    <dt id="annotation">Annotation<a class="headerlink" href="#annotation" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>An annotation is metadata attached to a class, method, or field using <code>@Name</code> syntax, read by tools or frameworks at compile time or runtime instead of affecting program logic directly. Spring relies on annotations rather than XML to configure applications — stereotypes like <code>@Component</code> mark classes for <a href="#component-scanning">component scanning</a>, while <code>@Bean</code> and <code>@Autowired</code> declare and wire dependencies.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Component
+public class GreetingService {
+
+    public String greet() {
+        return "Hello!";
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="api gateway pattern">
+    <dt id="api-gateway">API gateway pattern<a class="headerlink" href="#api-gateway" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>An API gateway sits in front of every <a href="#monolith-vs-microservices">microservice</a> as the single entry point clients talk to, handling cross-cutting concerns once — routing, authentication, rate limiting, request logging — instead of every downstream service reimplementing them individually. Spring Cloud Gateway is the standard Spring implementation, itself built on the reactive stack so it can handle high connection volume without a thread-per-request cost. The trade-off is a new single point of failure and an extra network hop on every request, which is why it's worth adopting only once there's more than one service for it to actually front.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">spring:
+  cloud:
+    gateway:
+      routes:
+        - id: orders-service
+          uri: lb://orders-service # load-balanced, resolved via service discovery
+          predicates: [Path=/orders/**]</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="application availability (liveness / readiness)">
+    <dt id="application-availability">Application availability (liveness / readiness)<a class="headerlink" href="#application-availability" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Application availability tracks two states an orchestrator like Kubernetes cares about: <strong>liveness</strong> — is the application in a state where it should be restarted if broken — and <strong>readiness</strong> — is it currently able to accept traffic. Spring Boot updates both automatically as the <a href="#application-context">container</a> starts and stops, and the <a href="#actuator">Actuator</a> exposes them as separate health groups so a probe can check each independently.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">management:
+  endpoint:
+    health:
+      probes:
+        enabled: true</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="application event (@eventlistener)">
+    <dt id="application-event">Application event (@EventListener)<a class="headerlink" href="#application-event" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Spring's event system lets one part of the application publish a plain object through <code>ApplicationEventPublisher</code>, and any number of <code>@EventListener</code>-annotated methods elsewhere react to it, without the publisher knowing or caring who's listening. It's a way to decouple side effects — sending an email, invalidating a cache — from the code that triggers them, and a listener can run synchronously in the same <a href="#transaction-propagation">transaction</a> or be marked <code>@Async</code> to run after the publishing method returns.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">record OrderPlaced(Long orderId) {}
+
+@Service
+class OrderService {
+    private final ApplicationEventPublisher publisher;
+
+    void placeOrder(Order order) {
+        // ... save the order ...
+        publisher.publishEvent(new OrderPlaced(order.getId()));
+    }
+}
+
+@Component
+class EmailNotifier {
+    @EventListener
+    void onOrderPlaced(OrderPlaced event) {
+        // sends a confirmation email, fully decoupled from OrderService
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="aspect-oriented programming (aop)">
+    <dt id="aspect-oriented-programming">Aspect-oriented programming (AOP)<a class="headerlink" href="#aspect-oriented-programming" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>AOP factors cross-cutting behavior — logging, security checks, transactions — out of the classes it applies to and into a separate module called an <strong>aspect</strong>. An aspect is built from <strong>advice</strong> (the code to run) attached to a <strong>pointcut</strong> (an expression selecting which method calls to run it at), and each matched method call is a <strong>join point</strong>. Spring implements AOP by generating a runtime <a href="#proxy">proxy</a> around the target bean, which is also why annotations like <code>@Transactional</code> and <code>@Cacheable</code> are really just built-in aspects rather than special language features.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Aspect
+@Component
+class LoggingAspect {
+
+    @Before("execution(* com.example.service.*.*(..))") // the pointcut
+    void logMethodCall(JoinPoint joinPoint) {            // the advice
+        System.out.println("Calling: " + joinPoint.getSignature());
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@async exception handling">
+    <dt id="async-exception-handling">@Async exception handling<a class="headerlink" href="#async-exception-handling" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>An exception thrown inside a <code>void</code>-returning <code>@Async</code> method has nowhere to propagate to — there's no caller left waiting for it — so by default it's simply logged by an <code>AsyncUncaughtExceptionHandler</code> and otherwise swallowed, which surprises people expecting it to bubble up like a normal exception. Returning a <code>Future</code> or <code>CompletableFuture</code> instead gives the exception somewhere to go: it's captured on the future and surfaces when the caller calls <code>.get()</code> or chains <code>.exceptionally(...)</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Async
+void fireAndForget() {
+    throw new RuntimeException("lost forever"); // logged by AsyncUncaughtExceptionHandler, not rethrown
+}
+
+@Async
+CompletableFuture&lt;Void&gt; withResult() {
+    throw new RuntimeException("captured"); // surfaces via future.exceptionally(...) or .get()
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="auto-configuration">
+    <dt id="auto-configuration">Auto-configuration<a class="headerlink" href="#auto-configuration" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Auto-configuration is Spring Boot's mechanism for automatically registering <a href="#bean">beans</a> based on what's on the <a href="#classpath">classpath</a>, what beans already exist, and property values — for example, adding an embedded Tomcat bean the moment <code>spring-boot-starter-web</code> is present. Each auto-configuration class is conditional, guarded by annotations like <code>@ConditionalOnClass</code> and <code>@ConditionalOnMissingBean</code>, so any bean you define explicitly always takes precedence.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Configuration
+@ConditionalOnClass(DataSource.class)
+@ConditionalOnMissingBean(DataSource.class)
+class DataSourceAutoConfiguration {
+
+    @Bean
+    DataSource dataSource() {
+        return new HikariDataSource();
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="autoboxing pitfalls (null unboxing)">
+    <dt id="autoboxing-pitfalls">Autoboxing pitfalls (null unboxing)<a class="headerlink" href="#autoboxing-pitfalls" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Autoboxing converts silently between a primitive and its wrapper — <code>int</code> and <code>Integer</code>, <code>boolean</code> and <code>Boolean</code> — often without any visible cast in the code, which is convenient until a wrapper holding <code>null</code> gets unboxed: <code>Integer count = null; int x = count;</code> compiles fine and throws <code>NullPointerException</code> at runtime, on a line with no <code>.</code> or method call in sight to hint why. It's an especially easy trap in a <code>Map&lt;String, Integer&gt;</code> where a missing key returns <code>null</code> from <code>get()</code>, and using it directly in arithmetic unboxes that <code>null</code> immediately.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Map&lt;String, Integer&gt; counts = new HashMap&lt;&gt;();
+int total = counts.get("missing") + 1; // NPE — get() returned null, then got auto-unboxed</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="banner">
+    <dt id="banner">Banner<a class="headerlink" href="#banner" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The banner is the ASCII-art logo Spring Boot prints to the console at startup, generated from a <code>banner.txt</code> file on the <a href="#classpath">classpath</a> if one exists, or a built-in default otherwise. It can be customized with placeholders like <code>${application.version}</code>, replaced with an image, or turned off entirely by setting <code>spring.main.banner-mode</code> to <code>off</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">spring:
+  main:
+    banner-mode: off</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="bean">
+    <dt id="bean">Bean<a class="headerlink" href="#bean" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A bean is an object whose lifecycle — instantiation, configuration, and wiring — is managed by the Spring <a href="#application-context">container</a> rather than by your own code. Beans are declared implicitly, by annotating a class with a stereotype like <code>@Component</code>, or explicitly, by annotating a factory method with <code>@Bean</code> inside a <code>@Configuration</code> class.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Configuration
+class AppConfig {
+
+    @Bean
+    GreetingService greetingService() {
+        return new GreetingService();
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="bean lifecycle (@postconstruct / @predestroy)">
+    <dt id="bean-lifecycle">Bean lifecycle (@PostConstruct / @PreDestroy)<a class="headerlink" href="#bean-lifecycle" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A bean's lifecycle runs from construction and dependency injection, through an optional initialization callback once every property is set, to a destruction callback as the <a href="#application-context">container</a> shuts down. <code>@PostConstruct</code> and <code>@PreDestroy</code> are the usual way to hook into it — plain JDK annotations rather than Spring-specific ones, so the class stays testable without a container — though the older <code>InitializingBean</code>/<code>DisposableBean</code> interfaces and a <code>@Bean(initMethod=..., destroyMethod=...)</code> attribute do the same thing.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Component
+public class ConnectionPool {
+
+    @PostConstruct
+    void open() { /* runs once dependencies are injected */ }
+
+    @PreDestroy
+    void close() { /* runs as the container shuts down */ }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="bean validation (@valid)">
+    <dt id="bean-validation">Bean Validation (@Valid)<a class="headerlink" href="#bean-validation" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Bean Validation (Jakarta Validation, implemented by Hibernate Validator) lets you declare constraints like <code>@NotNull</code> or <code>@Size</code> directly on a class's fields, and <code>@Valid</code> on a controller parameter tells Spring to check every constraint before the method body runs — a failure throws <code>MethodArgumentNotValidException</code> rather than the request ever reaching your code. It moves basic input validation out of imperative <code>if</code> checks and into declarative metadata that also documents the contract for anyone reading the class.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">public record CreateOrderRequest(
+    @NotNull Long customerId,
+    @Min(1) int quantity
+) {}
+
+@PostMapping("/orders")
+Order create(@Valid @RequestBody CreateOrderRequest request) {
+    // only reached if both constraints pass
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="beanfactory vs. applicationcontext">
+    <dt id="bean-factory-vs-application-context">BeanFactory vs. ApplicationContext<a class="headerlink" href="#bean-factory-vs-application-context" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>BeanFactory</code> is the root interface for Spring's IoC <a href="#application-context">container</a>: it can create beans and wire dependencies, but does so lazily and offers little beyond that. <code>ApplicationContext</code> extends it with the features every real application actually needs — eager singleton instantiation at startup (so misconfiguration fails fast instead of on first use), event publishing, internationalization, and integration with Spring's <code>Environment</code> abstraction — which is why <code>ApplicationContext</code> is effectively always what "the container" means in practice, and <code>BeanFactory</code> is rarely used directly.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">ApplicationContext context = SpringApplication.run(DemoApplication.class, args);
+// almost never written directly:
+BeanFactory factory = context; // ApplicationContext extends (and is-a) BeanFactory</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="beanpostprocessor / beanfactorypostprocessor">
+    <dt id="bean-post-processor">BeanPostProcessor / BeanFactoryPostProcessor<a class="headerlink" href="#bean-post-processor" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A <code>BeanPostProcessor</code> hooks into every bean's construction, running custom logic just before and just after each bean's initialization callbacks — it's how Spring implements features like <code>@Autowired</code> processing and AOP <a href="#proxy">proxy</a> creation internally, by wrapping the raw bean before handing it back to the container. A <code>BeanFactoryPostProcessor</code> runs earlier and operates on bean *definitions* rather than instances, letting it change configuration (like property placeholder resolution) before any bean is actually created. Both are container extension points most application code never needs, but understanding them explains a lot of what Spring's own annotations do "by magic."</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Component
+class TimingBeanPostProcessor implements BeanPostProcessor {
+    public Object postProcessAfterInitialization(Object bean, String name) {
+        System.out.println("Initialized: " + name);
+        return bean; // could also return a wrapped proxy instead of the bean itself
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="bounded wildcards (pecs)">
+    <dt id="bounded-wildcards">Bounded wildcards (PECS)<a class="headerlink" href="#bounded-wildcards" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>? extends T</code> accepts a <code>T</code> or any subtype and lets you safely *read* <code>T</code> values out, but not add to it, since the compiler can't know the exact subtype at the call site; <code>? super T</code> accepts <code>T</code> or any supertype and lets you safely *write* <code>T</code> values in, but only read them back as <code>Object</code>. The mnemonic is PECS — <strong>P</strong>roducer <strong>E</strong>xtends, <strong>C</strong>onsumer <strong>S</strong>uper — a collection you only pull items out of should use <code>extends</code>, one you only push items into should use <code>super</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">static void copy(List&lt;? extends Number&gt; source, List&lt;? super Number&gt; dest) {
+    for (Number n : source) { // reading from a producer — extends
+        dest.add(n);          // writing to a consumer — super
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="bulkhead pattern">
+    <dt id="bulkhead-pattern">Bulkhead pattern<a class="headerlink" href="#bulkhead-pattern" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Named after a ship's watertight compartments, a bulkhead isolates the resources (usually a thread pool) used to call one downstream dependency from every other dependency, so one slow or failing service can't exhaust the resources every other call also depends on — without it, a single hung dependency can starve every thread in a shared pool and take the whole application down with it, not just the calls that actually depend on the failing service. It's commonly paired with a <a href="#circuit-breaker">circuit breaker</a>: the bulkhead limits concurrent load per dependency, and the breaker stops calling one that's already failing.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bulkhead(name = "inventoryService", type = Bulkhead.Type.THREADPOOL)
+CompletableFuture&lt;Stock&gt; checkStock(String sku) {
+    return CompletableFuture.supplyAsync(() -&gt; inventoryClient.getStock(sku));
+    // runs in a pool dedicated to inventoryService — can't be starved by a slow paymentService call
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="caching abstraction (@cacheable)">
+    <dt id="caching-abstraction">Caching abstraction (@Cacheable)<a class="headerlink" href="#caching-abstraction" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Spring's caching abstraction lets you add caching to a method declaratively, without changing its body: <code>@Cacheable</code> returns the cached result on repeated calls with the same arguments and only runs the method on a cache miss, while <code>@CacheEvict</code> removes an entry when underlying data changes. A <code>CacheManager</code> bean supplies the actual store — an in-memory <code>ConcurrentHashMap</code> by default, or Redis/Caffeine/EhCache once configured — so switching cache providers doesn't touch any <code>@Cacheable</code> call site.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Cacheable("products")
+Product findById(Long id) { /* only runs on a cache miss */ }
+
+@CacheEvict("products")
+void update(Product product) { /* invalidates the cached entry */ }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="cascade types">
+    <dt id="cascade-types">Cascade types<a class="headerlink" href="#cascade-types" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A cascade type tells JPA to propagate an operation performed on a parent entity — persist, merge, remove — to its associated child entities automatically, so saving an <code>Order</code> can also save its <code>OrderLine</code>s without an explicit call for each one. <code>CascadeType.ALL</code> is convenient but dangerous on the wrong association: cascading <code>REMOVE</code> on a relationship that shouldn't own its children's lifecycle (deleting a <code>Customer</code> and silently deleting every <code>Order</code> they ever placed) is a classic source of accidental, hard-to-notice data loss.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Entity
+class Order {
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    List&lt;OrderLine&gt; lines; // saving/deleting the Order cascades to every OrderLine
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="checked vs. unchecked exceptions">
+    <dt id="checked-vs-unchecked-exceptions">Checked vs. unchecked exceptions<a class="headerlink" href="#checked-vs-unchecked-exceptions" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A checked exception — anything extending <code>Exception</code> but not <code>RuntimeException</code> — must be declared in a method's <code>throws</code> clause or caught, and the compiler enforces it; an unchecked exception extending <code>RuntimeException</code> needs neither. The idea was to force callers to handle recoverable failures like a missing file, but checked exceptions clash badly with functional interfaces and lambdas, which can't declare checked exceptions — which is why most modern Java libraries, including Spring's own <code>DataAccessException</code> hierarchy, deliberately use unchecked exceptions instead.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">void readFile() throws IOException { /* checked: caller must catch or declare it */ }
+
+void queryDatabase() {
+    throw new DataAccessException("..."); // unchecked: Spring wraps SQLException as this
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="circuit breaker (resilience4j)">
+    <dt id="circuit-breaker">Circuit breaker (Resilience4j)<a class="headerlink" href="#circuit-breaker" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A circuit breaker wraps a call to a potentially failing downstream service and stops calling it entirely once failures cross a threshold, "opening" the circuit and failing fast (often to a fallback) instead of letting every caller keep piling up slow, doomed requests against a service that's already struggling. After a cooldown it moves to "half-open," letting a trickle of requests through to test recovery before fully closing the circuit again. Resilience4j is the standard library for this in Spring Boot, replacing the now-archived Netflix Hystrix.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@CircuitBreaker(name = "inventoryService", fallbackMethod = "fallback")
+Stock checkStock(String sku) {
+    return inventoryClient.getStock(sku);
+}
+
+Stock fallback(String sku, Throwable t) {
+    return Stock.unknown(); // called instead, once the circuit is open
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="circular dependency">
+    <dt id="circular-dependency">Circular dependency<a class="headerlink" href="#circular-dependency" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A circular dependency happens when bean A needs bean B and bean B needs bean A, so neither can finish being constructed before the other. With <a href="#constructor-injection">constructor injection</a>, Spring fails fast at startup instead of guessing — Spring Boot has refused to resolve these silently since version 2.6, since a cycle usually signals that responsibilities weren't split cleanly rather than something to patch around. <code>@Lazy</code> can defer one side of the cycle to make it start, but it treats the symptom, not the design issue that created it.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Service
+class OrderService {
+    OrderService(@Lazy InvoiceService invoiceService) {
+        // defers construction so startup succeeds — doesn't fix the underlying cycle
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="class loading (classloader delegation)">
+    <dt id="class-loading">Class loading (ClassLoader delegation)<a class="headerlink" href="#class-loading" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Before the JVM can use a class it has to be loaded, linked, and initialized, and by default every <code>ClassLoader</code> delegates upward first — asking its parent to load a class before trying itself — so the bootstrap loader (core JDK classes) and the application loader don't accidentally clash over the same class name. This is why a jar that bundles its own copy of a library the JVM already loaded elsewhere on the classpath can trigger baffling <code>ClassCastException</code>s: the "same" class loaded by two different loaders is treated as two distinct, incompatible types.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">System.out.println(String.class.getClassLoader());        // null — loaded by the bootstrap loader
+System.out.println(MyApp.class.getClassLoader());         // the application classloader</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="classpath">
+    <dt id="classpath">Classpath<a class="headerlink" href="#classpath" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The classpath is the list of directories and JAR files the JVM searches when loading classes at runtime. Spring Boot's <a href="#auto-configuration">auto-configuration</a> inspects the classpath to decide what to configure automatically — if <code>spring-webmvc</code> is present, it configures a web application; if it's absent, that configuration is skipped entirely.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-bash">java -cp "app.jar:lib/*" com.example.DemoApplication</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="commandlinerunner / applicationrunner">
+    <dt id="command-line-runner">CommandLineRunner / ApplicationRunner<a class="headerlink" href="#command-line-runner" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>CommandLineRunner</code> and <code>ApplicationRunner</code> are functional interfaces for running code once, right after the <a href="#application-context">container</a> has started and all <a href="#bean">beans</a> exist — a common place to seed data or kick off a startup task. <code>ApplicationRunner</code> receives a parsed <code>ApplicationArguments</code> object instead of the raw <code>String[]</code>, and when multiple runners exist, <code>@Order</code> controls the sequence they run in.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Component
+public class DataSeeder implements CommandLineRunner {
+
+    @Override
+    public void run(String... args) {
+        System.out.println("Application started with args: " + Arrays.toString(args));
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="comparable vs. comparator">
+    <dt id="comparable-vs-comparator">Comparable vs. Comparator<a class="headerlink" href="#comparable-vs-comparator" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>Comparable&lt;T&gt;</code> is implemented by the class itself and defines that type's one "natural" ordering via <code>compareTo()</code> — what <code>Collections.sort()</code> uses with no extra arguments. <code>Comparator&lt;T&gt;</code> lives outside the class entirely and can define any number of alternative orderings without touching the class's source, which is the only option when you don't own the class, need multiple different sort orders, or want to compose several fields into one comparison.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class Person implements Comparable&lt;Person&gt; {
+    String name; int age;
+    public int compareTo(Person other) { return name.compareTo(other.name); } // natural order: by name
+}
+
+// An external, alternative ordering — no changes to Person needed
+Comparator&lt;Person&gt; byAge = Comparator.comparingInt(p -&gt; p.age);
+people.sort(byAge.thenComparing(p -&gt; p.name));</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="completablefuture">
+    <dt id="completablefuture">CompletableFuture<a class="headerlink" href="#completablefuture" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A plain <code>Future</code> can only be polled or blocked on; <code>CompletableFuture</code> adds a way to chain what happens next — <code>thenApply</code>, <code>thenCompose</code>, <code>exceptionally</code> — so asynchronous steps compose without a thread having to sit and wait between them. It represents a value that will exist eventually, and letting one async call kick off another through <code>thenCompose</code> (rather than blocking with <code>.get()</code> in between) is what actually keeps the whole chain non-blocking.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">CompletableFuture.supplyAsync(() -&gt; fetchUser(id))
+        .thenApply(User::getEmail)
+        .thenCompose(email -&gt; sendWelcomeEmail(email)) // chains the next async step, no blocking
+        .exceptionally(ex -&gt; { log.error("failed", ex); return null; });</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="component scanning">
+    <dt id="component-scanning">Component scanning<a class="headerlink" href="#component-scanning" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Component scanning is the process by which Spring searches a set of packages for classes annotated with stereotypes like <code>@Component</code>, <code>@Service</code>, <code>@Repository</code>, or <code>@Controller</code>, and registers each one as a <a href="#bean">bean</a> automatically. <code>@SpringBootApplication</code> enables scanning of the annotated class's own package and all its sub-packages by default, which is why Spring Boot projects conventionally put their main class in the root package.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@SpringBootApplication // includes @ComponentScan
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="concurrenthashmap">
+    <dt id="concurrenthashmap">ConcurrentHashMap<a class="headerlink" href="#concurrenthashmap" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>ConcurrentHashMap</code> allows safe concurrent reads and writes without external synchronization, by locking only small internal segments of the map rather than the whole structure the way a <code>synchronized</code>-wrapped <code>HashMap</code> would — so two threads updating different keys rarely block each other at all. Its iterators are fail-safe (see <a href="#fail-fast-iterator">fail-fast vs. fail-safe iterators</a>) rather than throwing <code>ConcurrentModificationException</code>, and compound operations like <code>computeIfAbsent</code> are atomic, which is what makes it the standard choice for a shared cache or counter map instead of hand-rolled locking.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Map&lt;String, AtomicInteger&gt; counts = new ConcurrentHashMap&lt;&gt;();
+counts.computeIfAbsent(key, k -&gt; new AtomicInteger()).incrementAndGet(); // atomic, thread-safe</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@conditional">
+    <dt id="conditional-annotation">@Conditional<a class="headerlink" href="#conditional-annotation" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>@Conditional</code> registers a bean only if a supplied condition evaluates to true at startup, and Spring Boot builds a family of specific conditions on top of it — <code>@ConditionalOnClass</code> (is this on the <a href="#classpath">classpath</a>?), <code>@ConditionalOnMissingBean</code> (has the user already defined one?), <code>@ConditionalOnProperty</code> (is this setting turned on?) — which is exactly the mechanism <a href="#auto-configuration">auto-configuration</a> is built from. You can use the same annotations in your own <code>@Configuration</code> classes to make a bean's registration depend on what else is present.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bean
+@ConditionalOnProperty(name = "app.feature.beta", havingValue = "true")
+BetaFeatureService betaFeatureService() {
+    return new BetaFeatureService();
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@configurationproperties">
+    <dt id="configuration-properties">@ConfigurationProperties<a class="headerlink" href="#configuration-properties" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>@ConfigurationProperties</code> binds a group of <a href="#externalized-configuration">externalized configuration</a> values onto a plain Java object, giving type-safe, structured configuration instead of scattered <code>@Value</code> lookups. The target class is typically registered as a <a href="#bean">bean</a> via <code>@EnableConfigurationProperties</code> or <a href="#component-scanning">component scanning</a>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@ConfigurationProperties(prefix = "app.mail")
+public class MailProperties {
+    private String host;
+    private int port = 587;
+    // getters and setters
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="constructor injection">
+    <dt id="constructor-injection">Constructor injection<a class="headerlink" href="#constructor-injection" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Constructor injection supplies a <a href="#bean">bean</a>'s dependencies as arguments to its constructor, rather than through field or setter assignment. Spring favors it because it produces immutable, fully-initialized objects and makes required dependencies explicit; since Spring 4.3, a class with a single constructor doesn't even need an explicit <code>@Autowired</code> annotation.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Service
+public class OrderService {
+
+    private final PaymentClient paymentClient;
+
+    OrderService(PaymentClient paymentClient) {
+        this.paymentClient = paymentClient;
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="container (applicationcontext)">
+    <dt id="application-context">Container (ApplicationContext)<a class="headerlink" href="#application-context" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The container is the runtime that creates, configures, and manages the lifecycle of <a href="#bean">beans</a> — in Spring this is the <code>ApplicationContext</code>. It resolves dependencies between beans, applies <a href="#scope">scopes</a>, and publishes application events, acting as the concrete implementation of <a href="#inversion-of-control">inversion of control</a>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">ApplicationContext context = SpringApplication.run(DemoApplication.class, args);
+GreetingService service = context.getBean(GreetingService.class);</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="content negotiation / httpmessageconverter">
+    <dt id="content-negotiation">Content negotiation / HttpMessageConverter<a class="headerlink" href="#content-negotiation" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Content negotiation is how Spring MVC decides which representation of a response to send — JSON, XML, plain text — based on the client's <code>Accept</code> header (or a URL suffix/parameter, if configured). The actual serialization is delegated to an <code>HttpMessageConverter</code>, and Spring Boot auto-configures a Jackson-based one for JSON the moment <code>spring-boot-starter-web</code> is on the <a href="#classpath">classpath</a>, which is why returning a plain Java object from a <code>@RestController</code> method just works without any explicit serialization code.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@GetMapping(value = "/orders/{id}", produces = { "application/json", "application/xml" })
+Order get(@PathVariable Long id) {
+    return order; // the matching HttpMessageConverter picks the format based on the Accept header
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@controlleradvice / @exceptionhandler">
+    <dt id="controller-advice">@ControllerAdvice / @ExceptionHandler<a class="headerlink" href="#controller-advice" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>@ExceptionHandler</code> maps a specific exception type to a method that builds the HTTP response for it; putting those methods in a class annotated <code>@ControllerAdvice</code> (or <code>@RestControllerAdvice</code>) applies them globally across every controller instead of repeating the same <code>try/catch</code> in each one. This is the standard way to turn scattered error-handling code into one consistent place that decides the status code and JSON body for every kind of failure.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@RestControllerAdvice
+class ApiExceptionHandler {
+
+    @ExceptionHandler(OrderNotFoundException.class)
+    ResponseEntity&lt;ErrorResponse&gt; handleNotFound(OrderNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(ex.getMessage()));
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="convention over configuration (opinionated framework)">
+    <dt id="convention-over-configuration">Convention over configuration (opinionated framework)<a class="headerlink" href="#convention-over-configuration" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Convention over configuration means a framework assumes sensible defaults and only asks you to configure the exceptions — Spring Boot decides how a typical application should be wired and gets out of the way once your needs diverge from that shape. This is the philosophy behind <a href="#auto-configuration">auto-configuration</a> and <a href="#starter">starters</a>: being "opinionated" trades some fine-grained control for a drastic cut in boilerplate and decision fatigue, and every default stays overridable when a project doesn't fit the convention.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-gradle">// No XML, no explicit DataSource bean, no server config —
+// adding this one starter is the "convention"; Spring Boot infers the rest.
+implementation("org.springframework.boot:spring-boot-starter-data-jpa")</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="cors (@crossorigin)">
+    <dt id="cors">CORS (@CrossOrigin)<a class="headerlink" href="#cors" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Cross-Origin Resource Sharing is the browser's own security mechanism — not a Spring feature — that blocks a page on one origin (<code>app.example.com</code>) from reading responses from another (<code>api.example.com</code>) unless the server explicitly opts in with <code>Access-Control-Allow-Origin</code> and related headers. <code>@CrossOrigin</code> (or a global <code>CorsConfigurationSource</code> bean) tells Spring MVC to add those headers for the specified origins; it's purely a server-side allowlist, and it does nothing to protect the server itself — it exists to protect *users* from a malicious page silently making authenticated requests on their behalf.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@CrossOrigin(origins = "https://app.example.com")
+@GetMapping("/orders")
+List&lt;Order&gt; list() { /* browsers from other origins are blocked from reading this response */ }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="covariant return types">
+    <dt id="covariant-return-types">Covariant return types<a class="headerlink" href="#covariant-return-types" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>When overriding a method, Java allows the override to declare a narrower (more specific) return type than the method it overrides, as long as that type is a subtype of the original — the override is still considered a valid match for the parent's method signature. This lets a subclass's overridden method hand back its own more specific type without a cast, which is exactly how <code>Object.clone()</code> overrides can return the concrete class instead of a bare <code>Object</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class Animal { Animal reproduce() { return new Animal(); } }
+
+class Dog extends Animal {
+    @Override
+    Dog reproduce() { return new Dog(); } // narrower return type — still a valid override
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="cqrs (command query responsibility segregation)">
+    <dt id="cqrs">CQRS (Command Query Responsibility Segregation)<a class="headerlink" href="#cqrs" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>CQRS splits the model used to change data (commands) from the model used to read it (queries), rather than one class handling both — the write side can stay strict and normalized for correctness while the read side is shaped, denormalized, or even stored differently to make the specific queries an application needs fast. It adds real complexity (often two data stores that must be kept in sync), so it earns its cost mainly in systems with very different read and write demands, not as a default architecture for typical CRUD.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// Write side: strict, normalized, validated
+interface PlaceOrderCommand { void handle(PlaceOrder cmd); }
+
+// Read side: shaped exactly for the UI, potentially a different data store
+interface OrderSummaryQuery { List&lt;OrderSummary&gt; recentOrders(Long customerId); }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="csrf protection">
+    <dt id="csrf">CSRF protection<a class="headerlink" href="#csrf" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Cross-Site Request Forgery tricks a logged-in user's browser into submitting a request to your site from a different, malicious page — the browser attaches the user's real session cookie automatically, so the request looks legitimate to the server. Spring Security's default CSRF protection requires a per-session, unpredictable token to accompany any state-changing request; a malicious page can't know that token, so its forged request is rejected. It's specifically a cookie-based-session problem — a stateless API authenticated with a bearer token in a header (rather than a cookie) isn't vulnerable the same way, which is why Spring Security disables CSRF protection by default for such APIs.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bean
+SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    return http.csrf(csrf -&gt; csrf.disable()) // reasonable only for stateless, token-authenticated APIs
+        .build();
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="deadlock">
+    <dt id="deadlock">Deadlock<a class="headerlink" href="#deadlock" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A deadlock happens when two or more threads each hold a lock the other needs and neither will let go — thread A holds lock 1 and waits for lock 2, while thread B holds lock 2 and waits for lock 1, and both wait forever. The standard prevention is simple in principle and easy to violate in practice: always acquire multiple locks in the same global order everywhere in the codebase, so a cycle like that can never form.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// Deadlock risk: two methods acquire the same two locks in opposite order
+void transfer(Account from, Account to) {
+    synchronized (from) {
+        synchronized (to) { /* ... */ } // if another thread does transfer(to, from) simultaneously — deadlock
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="default methods (interface diamond problem)">
+    <dt id="default-methods">Default methods (interface diamond problem)<a class="headerlink" href="#default-methods" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A <code>default</code> method gives an interface a body, letting new methods be added to an interface without breaking every class that already implements it — the original motivation was adding <code>forEach</code> and stream methods to Java's collection interfaces after the fact. It reopens a version of the "diamond problem": if a class implements two interfaces that both define the same default method, the compiler refuses to guess and forces the class to override it explicitly, resolving the ambiguity by hand.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">interface Greeter { default String greet() { return "Hello"; } }
+interface Waver { default String greet() { return "Hi"; } }
+
+class Person implements Greeter, Waver {
+    @Override
+    public String greet() { return Greeter.super.greet(); } // must resolve the conflict explicitly
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="dependency injection (di)">
+    <dt id="dependency-injection">Dependency injection (DI)<a class="headerlink" href="#dependency-injection" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Dependency injection is a pattern where an object receives its collaborators from an external source instead of creating them itself, most commonly through <a href="#constructor-injection">constructor injection</a>. It's the concrete technique Spring uses to implement <a href="#inversion-of-control">inversion of control</a>: a class declares what it needs, and the <a href="#application-context">container</a> decides how to satisfy it.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">public class OrderService {
+    private final PaymentClient paymentClient;
+
+    OrderService(PaymentClient paymentClient) {
+        this.paymentClient = paymentClient; // injected, not "new PaymentClient()"
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="developer tools (devtools)">
+    <dt id="developer-tools">Developer tools (DevTools)<a class="headerlink" href="#developer-tools" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>spring-boot-devtools</code> is an optional dependency that speeds up the local development loop: it triggers an automatic application restart whenever a <a href="#classpath">classpath</a> file changes, disables template and resource caching, and enables LiveReload in the browser. It's excluded from the production artifact by default, since Spring Boot marks it <code>optional</code> and never lets it leak into a deployed jar.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-devtools&lt;/artifactId&gt;
+    &lt;optional&gt;true&lt;/optional&gt;
+&lt;/dependency&gt;</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="dispatcherservlet">
+    <dt id="dispatcher-servlet">DispatcherServlet<a class="headerlink" href="#dispatcher-servlet" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>DispatcherServlet</code> is the front controller at the center of Spring MVC: every incoming HTTP request passes through it first, and it delegates to the matching <code>@Controller</code> method based on request mappings, then renders the result. Spring Boot auto-configures and registers one automatically against <code>/</code> the moment <code>spring-boot-starter-web</code> is on the <a href="#classpath">classpath</a> — you rarely need to touch it directly.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@RestController
+public class GreetingController {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello!"; // handled by the auto-configured DispatcherServlet
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="distributed tracing (micrometer tracing)">
+    <dt id="distributed-tracing">Distributed tracing (Micrometer Tracing)<a class="headerlink" href="#distributed-tracing" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A single user request often fans out across several services, and distributed tracing stitches those separate calls back into one logical timeline by propagating a shared trace ID through every hop — each individual step becomes a "span" with its own ID, parent span, and duration, together forming a tree that shows exactly where the total latency went. Micrometer Tracing (successor to Spring Cloud Sleuth) instruments this automatically for common Spring components and exports the result to a backend like Zipkin or Jaeger for visualization.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">management:
+  tracing:
+    sampling:
+      probability: 1.0 # trace every request; lower this in production to reduce overhead</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="dto (data transfer object)">
+    <dt id="dto">DTO (Data Transfer Object)<a class="headerlink" href="#dto" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A DTO is a plain object shaped for one purpose — carrying data across a boundary, typically an API request or response — kept deliberately separate from a JPA entity, which is shaped for persistence instead. Mapping between the two adds a layer of boilerplate, but it stops database columns and API contracts from being the same thing: an entity's internal fields, lazy associations, and schema changes stay free to evolve without silently breaking every client of the API.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">public record OrderResponse(Long id, String status, BigDecimal total) {
+    static OrderResponse from(Order entity) {
+        return new OrderResponse(entity.getId(), entity.getStatus(), entity.getTotal());
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="effectively final (lambda capture)">
+    <dt id="effectively-final">Effectively final (lambda capture)<a class="headerlink" href="#effectively-final" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A lambda or anonymous class can only capture a local variable from its enclosing scope if that variable is "effectively final" — never reassigned after its initial value, even without the <code>final</code> keyword. This exists because the lambda may run later, possibly on another thread, after the enclosing method has already returned; Java copies the variable's value into the lambda rather than sharing the original stack variable, so allowing reassignment afterward would silently produce different behavior depending on timing.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">int total = 0;
+total = total + 5; // reassigned — no longer effectively final
+
+Runnable r = () -&gt; System.out.println(total); // compile error: variable must be final or effectively final</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="embedded server">
+    <dt id="embedded-server">Embedded server<a class="headerlink" href="#embedded-server" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>An embedded server is an HTTP server — Tomcat, Jetty, or Undertow — bundled inside the application's own process rather than installed separately on the host. <code>SpringApplication</code> starts it programmatically at boot, which is what lets a Spring Boot app run as a single <a href="#executable-jar">executable JAR</a> with <code>java -jar app.jar</code> and nothing else to install.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;!-- pulls in an embedded Tomcat by default --&gt;
+&lt;/dependency&gt;</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@enable* annotations">
+    <dt id="enable-annotation-pattern">@Enable* annotations<a class="headerlink" href="#enable-annotation-pattern" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Annotations like <code>@EnableScheduling</code>, <code>@EnableCaching</code>, and <code>@EnableAsync</code> follow a consistent pattern: each one is meta-annotated with <code>@Import</code>, pulling in a <code>@Configuration</code> class that registers the <a href="#bean">beans</a> needed to make that feature work — turning <code>@Scheduled</code> or <code>@Async</code> from inert markers into annotations Spring actually acts on. Recognizing the pattern demystifies a lot of Spring's "magic": these aren't special language features, just ordinary configuration classes imported by a conveniently-named annotation.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@SpringBootApplication
+@EnableScheduling // imports the infrastructure that makes @Scheduled methods actually run
+public class DemoApplication { }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="entity lifecycle callbacks (@prepersist, @postload)">
+    <dt id="entity-lifecycle-callbacks">Entity lifecycle callbacks (@PrePersist, @PostLoad)<a class="headerlink" href="#entity-lifecycle-callbacks" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>JPA fires a set of callback annotations at specific points in an entity's persistence lifecycle — <code>@PrePersist</code> right before the first <code>INSERT</code>, <code>@PreUpdate</code> before an <code>UPDATE</code>, <code>@PostLoad</code> right after an entity is loaded from the database — useful for things like stamping a <code>createdAt</code> timestamp without having to remember to set it in application code every time. They're a different mechanism from the general Spring <a href="#bean-lifecycle">bean lifecycle</a>: these fire per entity instance, tied to persistence operations, not to the Spring <a href="#application-context">container's</a> startup and shutdown.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Entity
+class Order {
+    Instant createdAt;
+
+    @PrePersist
+    void onCreate() { createdAt = Instant.now(); } // guaranteed to run before every insert
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="entity state (transient, managed, detached, removed)">
+    <dt id="entity-state">Entity state (transient, managed, detached, removed)<a class="headerlink" href="#entity-state" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A JPA entity moves through four states: <strong>transient</strong> — a plain <code>new Order()</code>, not yet known to JPA at all; <strong>managed</strong> — tracked by the <a href="#persistence-context">persistence context</a> after <code>persist()</code> or a <code>find()</code>, with changes auto-flushed; <strong>detached</strong> — was managed once, but the persistence context that tracked it has since closed, so further changes are silently ignored; and <strong>removed</strong> — scheduled for deletion at the next flush. Calling a setter on a detached entity is a common bug that compiles and runs without error but simply never reaches the database, because nothing is watching it anymore.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Order order = entityManager.find(Order.class, id); // managed
+entityManager.close();
+order.setStatus("SHIPPED"); // order is now detached — this change is silently lost</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="environment abstraction">
+    <dt id="environment-abstraction">Environment abstraction<a class="headerlink" href="#environment-abstraction" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>Environment</code> is Spring's unified read interface over every property source at once — command-line arguments, <a href="#configuration-properties"><code>@ConfigurationProperties</code></a> sources, <code>application.yml</code>, environment variables — plus the currently active <a href="#profile">profiles</a>. Rather than each part of the framework knowing about <code>.yml</code> files, JVM system properties, or the OS environment individually, everything goes through <code>Environment.getProperty(...)</code>, which is also what <code>@Value</code> and <code>@ConfigurationProperties</code> binding use internally.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Autowired
+Environment env;
+
+String url = env.getProperty("app.datasource.url"); // resolves through every configured source, in order
+boolean isDev = env.acceptsProfiles(Profiles.of("dev"));</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="equals() / hashcode() contract">
+    <dt id="equals-hashcode-contract">equals() / hashCode() contract<a class="headerlink" href="#equals-hashcode-contract" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Java's contract requires that two objects considered equal by <code>equals()</code> must return the same value from <code>hashCode()</code> — but not the reverse, so unequal objects are allowed to collide. Overriding only <code>equals()</code> and leaving the default identity-based <code>hashCode()</code> breaks that contract silently: the object compares as equal but a <code>HashMap</code> or <code>HashSet</code> still files it under the wrong bucket, so lookups quietly fail to find an entry that's clearly "equal" by your own definition.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">record Point(int x, int y) {} // records generate a matching equals()/hashCode() pair for you
+
+class BrokenPoint {
+    int x, y;
+    @Override
+    public boolean equals(Object o) { /* compares x and y */ return true; }
+    // no hashCode() override — inherited identity hash breaks HashSet/HashMap lookups
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="event sourcing">
+    <dt id="event-sourcing">Event sourcing<a class="headerlink" href="#event-sourcing" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Instead of storing only an entity's current state, event sourcing stores every state-changing event that ever happened to it — <code>OrderPlaced</code>, <code>OrderShipped</code>, <code>OrderCancelled</code> — and derives the current state by replaying them in order. This gives a complete, tamper-evident audit trail and the ability to reconstruct what the state looked like at any point in time for free, at the cost of real complexity: querying "current state" now requires either replaying history on every read or maintaining a separate materialized projection (commonly paired with <a href="#cqrs">CQRS</a>) that has to be kept consistent with the event log.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">record OrderPlaced(Long orderId, BigDecimal total) {}
+record OrderShipped(Long orderId) {}
+
+Order rebuildState(List&lt;Object&gt; events) {
+    Order order = Order.empty();
+    for (Object event : events) order = order.apply(event); // current state = fold over full history
+    return order;
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="exception chaining (cause)">
+    <dt id="exception-chaining">Exception chaining (cause)<a class="headerlink" href="#exception-chaining" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Wrapping a low-level exception in a higher-level one loses the original stack trace and message unless the new exception is constructed with the old one as its <code>cause</code> — <code>new ServiceException("failed", originalException)</code> — which Java preserves and prints as a "Caused by:" chain. Catching an exception and rethrowing a different type without setting the cause is a common mistake that destroys the real root cause, leaving whoever reads the log with no way to trace the failure back to where it actually started.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">try {
+    repository.save(order);
+} catch (SQLException e) {
+    throw new OrderPersistenceException("Could not save order", e); // preserves the original cause
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="executable jar (fat jar)">
+    <dt id="executable-jar">Executable JAR (fat JAR)<a class="headerlink" href="#executable-jar" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>An executable — or "fat" — JAR bundles an application's compiled classes together with every one of its dependencies' classes into a single archive, plus a manifest that makes it directly runnable. Spring Boot builds this with its Maven or Gradle plugin, nesting dependency JARs inside <code>BOOT-INF/lib</code> and using a custom class loader to load them, so the whole app ships and runs as one file.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-bash">./mvnw clean package
+java -jar target/demo-0.0.1-SNAPSHOT.jar</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="executor framework (executorservice)">
+    <dt id="executor-framework">Executor framework (ExecutorService)<a class="headerlink" href="#executor-framework" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>ExecutorService</code> decouples submitting a task from how and when it actually runs, backed by a pool of worker threads instead of a raw <code>new Thread()</code> per task — creating an unbounded number of OS threads is expensive and can exhaust the process, so the pool caps and reuses them. A submitted <code>Runnable</code> or <code>Callable</code> returns a <code>Future</code> representing the eventual result, which the caller can poll, block on, or cancel. Since Java 21, <code>Executors.newVirtualThreadPerTaskExecutor()</code> runs each task on its own <a href="#virtual-threads">virtual thread</a> instead of a pooled platform thread, which is largely what Spring Boot's virtual-threads support is built on.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">ExecutorService pool = Executors.newFixedThreadPool(4);
+Future&lt;Integer&gt; result = pool.submit(() -&gt; computeSomething());
+int value = result.get(); // blocks until the task finishes
+pool.shutdown();</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="externalized configuration">
+    <dt id="externalized-configuration">Externalized configuration<a class="headerlink" href="#externalized-configuration" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Externalized configuration lets the same packaged application behave differently across environments by pulling values from outside the code — <code>application.yml</code>, environment variables, command-line arguments, or a config server — instead of hardcoding them. Spring Boot merges these sources using a fixed precedence order (command-line arguments override environment variables, which override <code>application.yml</code>), so operators can change behavior without a rebuild.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml"># application.yml
+server:
+  port: ${PORT:8080}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="factorybean">
+    <dt id="factory-bean">FactoryBean<a class="headerlink" href="#factory-bean" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A class implementing <code>FactoryBean&lt;T&gt;</code> isn't registered as a bean itself — it's a factory whose <code>getObject()</code> method produces the bean the <a href="#application-context">container</a> actually hands out, which is useful when constructing an object needs logic too complex for a one-line <code>@Bean</code> method. The confusing part is the name's near-mirror of <code>BeanFactory</code>: asking the container for the <code>FactoryBean</code> by its bean name returns the *product* of <code>getObject()</code>, not the <code>FactoryBean</code> instance itself — you need to prefix the name with <code>&amp;</code> to get the factory rather than what it makes.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class ConnectionFactoryBean implements FactoryBean&lt;Connection&gt; {
+    public Connection getObject() { return createComplexConnection(); }
+    public Class&lt;?&gt; getObjectType() { return Connection.class; }
+}
+
+// context.getBean("connectionFactoryBean")   -&gt; a Connection (the product)
+// context.getBean("&amp;connectionFactoryBean")  -&gt; the ConnectionFactoryBean itself</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="fail-fast vs. fail-safe iterators">
+    <dt id="fail-fast-iterator">Fail-fast vs. fail-safe iterators<a class="headerlink" href="#fail-fast-iterator" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Most <code>java.util</code> collections use fail-fast iterators: if the collection is structurally modified while iterating — adding or removing an element any way other than through the iterator's own <code>remove()</code> — the next call to <code>next()</code> throws <code>ConcurrentModificationException</code> rather than risking silent, undefined behavior. Concurrent collections like <code>CopyOnWriteArrayList</code> or <code>ConcurrentHashMap</code> are fail-safe instead: their iterators work off a snapshot (or tolerate concurrent structural changes), so they never throw for this reason, but that also means the iteration may not reflect every change made during it.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("a", "b", "c"));
+for (String s : list) {
+    if (s.equals("b")) list.remove(s); // throws ConcurrentModificationException on the next next()
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="feign client (declarative http client)">
+    <dt id="feign-client">Feign client (declarative HTTP client)<a class="headerlink" href="#feign-client" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A Feign client turns calling another HTTP service into declaring a plain Java interface annotated with <code>@GetMapping</code>/<code>@PostMapping</code>-style methods — no <a href="#web-client"><code>WebClient</code></a> or <code>RestClient</code> boilerplate to build requests and parse responses by hand. Spring Cloud OpenFeign generates the actual implementation at runtime, wiring in <a href="#service-discovery">service discovery</a> and load balancing automatically when the URI uses a logical service name instead of a hardcoded host.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@FeignClient(name = "inventory-service")
+interface InventoryClient {
+    @GetMapping("/stock/{sku}")
+    Stock getStock(@PathVariable String sku); // looks like a normal method call, is actually an HTTP request
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="fetch type (eager vs. lazy)">
+    <dt id="fetch-type">Fetch type (EAGER vs. LAZY)<a class="headerlink" href="#fetch-type" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>FetchType.LAZY</code> defers loading an association until it's actually accessed, issuing a separate query at that point; <code>FetchType.EAGER</code> loads it immediately as part of the parent's own query. <code>@ManyToOne</code>/<code>@OneToOne</code> default to <code>EAGER</code> and <code>@OneToMany</code>/<code>@ManyToMany</code> default to <code>LAZY</code>, which surprises people expecting consistency — and lazy loading is exactly the mechanism behind the <a href="#n-plus-one">N+1 query problem</a>: each lazily-loaded collection you touch in a loop fires its own query. Accessing a lazy association after its owning <code>EntityManager</code> has closed throws <code>LazyInitializationException</code> rather than silently working.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Entity
+class Order {
+    @ManyToOne(fetch = FetchType.LAZY) // overrides the EAGER default — loaded only when accessed
+    Customer customer;
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="field injection">
+    <dt id="field-injection">Field injection<a class="headerlink" href="#field-injection" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Field injection wires a dependency directly onto a class field using <code>@Autowired</code>, skipping the constructor entirely. It looks convenient but is generally discouraged: it hides required dependencies from the class's public API, makes the class impossible to instantiate without a container (or reflection) in tests, and lets circular dependencies slip past Spring silently instead of failing fast at startup. The Spring team recommends <a href="#constructor-injection">constructor injection</a> instead for anything beyond quick prototypes or test fixtures.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Service
+public class OrderService {
+
+    @Autowired
+    private PaymentClient paymentClient; // works, but harder to test and hides the dependency
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="first-level vs. second-level cache">
+    <dt id="first-vs-second-level-cache">First-level vs. second-level cache<a class="headerlink" href="#first-vs-second-level-cache" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The first-level cache is the <a href="#persistence-context">persistence context</a> itself — scoped to one <code>EntityManager</code>, so it disappears at the end of each transaction and is always on with no configuration. A second-level cache sits above that, shared across transactions and sessions (backed by Ehcache, Redis, or similar), and must be explicitly enabled and configured per entity — it can dramatically cut database load for read-heavy, rarely-changed data, but introduces a real risk of serving stale data if something else updates the row directly in the database, bypassing Hibernate entirely.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Entity
+@Cacheable // opts this entity into the second-level cache, if one is configured
+class ProductCategory { /* rarely changes — a good second-level cache candidate */ }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="functional interfaces">
+    <dt id="functional-interfaces">Functional interfaces<a class="headerlink" href="#functional-interfaces" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A functional interface declares exactly one abstract method, which is what makes it possible to implement with a lambda expression instead of an anonymous class — the lambda's body simply becomes that one method. <code>@FunctionalInterface</code> isn't required for this to work, but it makes the intent explicit and gives the compiler a way to flag it as an error if a second abstract method is ever added by accident. <code>Runnable</code>, <code>Comparator&lt;T&gt;</code>, and the <code>java.util.function</code> package (<code>Function</code>, <code>Supplier</code>, <code>Predicate</code>, <code>Consumer</code>) are the most common examples.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@FunctionalInterface
+interface Validator&lt;T&gt; {
+    boolean isValid(T value);
+}
+
+Validator&lt;String&gt; notEmpty = s -&gt; !s.isEmpty(); // lambda implements the single abstract method</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="garbage collection (generational gc)">
+    <dt id="garbage-collection">Garbage collection (generational GC)<a class="headerlink" href="#garbage-collection" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The JVM reclaims memory for objects no longer reachable from any live reference, and most collectors (G1, the default since Java 9) do this generationally: new objects are allocated in a small "young" region and collected frequently and cheaply, while objects that survive several collections get promoted to an "old" region that's collected less often but more expensively. This split exists because most objects die young (a request-scoped object, a loop variable), so optimizing for that common case keeps the far more expensive full-heap collections rare.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-bash"># Switch collectors or print GC activity to see this behavior directly
+java -XX:+UseG1GC -Xlog:gc app.jar</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="graalvm native image">
+    <dt id="graalvm-native-image">GraalVM native image<a class="headerlink" href="#graalvm-native-image" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A GraalVM native image is a standalone executable produced by ahead-of-time (AOT) compiling a Java application, rather than running its bytecode on a JVM — it starts in milliseconds and uses a fraction of the memory, at the cost of a much longer build step. Spring Boot supports this through its build plugin and Spring's own AOT processing, which precomputes <a href="#bean">bean</a> definitions and <a href="#auto-configuration">auto-configuration</a> decisions at build time, since reflection-based scanning isn't available at runtime in a native image.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-bash">./mvnw -Pnative native:compile
+./target/demo</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="handlerinterceptor vs. filter">
+    <dt id="handler-interceptor">HandlerInterceptor vs. Filter<a class="headerlink" href="#handler-interceptor" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A servlet <code>Filter</code> runs before the request even reaches Spring MVC — it operates at the container level and has no idea which controller method will eventually handle the request. A <code>HandlerInterceptor</code> runs inside Spring MVC's own request-handling pipeline, after the <a href="#dispatcher-servlet"><code>DispatcherServlet</code></a> has already resolved which controller method will handle the request, so it can inspect that handler and hook in before, after, or once rendering completes. Use a <code>Filter</code> for cross-cutting, framework-agnostic concerns (CORS, gzip); use a <code>HandlerInterceptor</code> when the logic needs to know about the specific controller or <code>@RequestMapping</code> being invoked.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class AuditInterceptor implements HandlerInterceptor {
+    public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler) {
+        System.out.println("About to invoke: " + handler); // knows the exact controller method
+        return true;
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="hashmap internals (buckets, treeification)">
+    <dt id="hashmap-internals">HashMap internals (buckets, treeification)<a class="headerlink" href="#hashmap-internals" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A <code>HashMap</code> stores entries in an array of buckets, picking a bucket from a key's <code>hashCode()</code>; multiple keys landing in the same bucket (a collision) used to be stored as a linked list, checked one by one with <code>equals()</code>. Since Java 8, a bucket that accumulates too many collisions (8 by default) converts that list into a red-black tree, turning worst-case lookup from O(n) into O(log n) — a defense against both bad hash functions and deliberately crafted hash-collision attacks. This is also exactly why the <a href="#equals-hashcode-contract">equals()/hashCode() contract</a> matters: a broken <code>hashCode()</code> puts everything in one bucket and a broken <code>equals()</code> breaks lookups even when hashing is fine.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;(); // starts with 16 buckets, resizes as it fills
+map.put("key", 1); // bucket = hash("key") % capacity; collisions chain, then treeify if dense enough</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="hateoas">
+    <dt id="hateoas">HATEOAS<a class="headerlink" href="#hateoas" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Hypermedia as the Engine of Application State means an API response includes links describing what the client can do *next* — a fetched order includes a <code>cancel</code> link only if it's actually still cancellable — instead of the client hardcoding URL patterns and business rules about which transitions are currently valid. Spring HATEOAS provides the types (<code>EntityModel</code>, <code>Link</code>) to add this to a REST response, though in practice most APIs skip it: it adds real payload and design overhead that only pays off for APIs with genuinely complex, state-dependent workflows.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">EntityModel&lt;Order&gt; order = EntityModel.of(orderData);
+if (orderData.isCancellable()) {
+    order.add(linkTo(methodOn(OrderController.class).cancel(orderData.getId())).withRel("cancel"));
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="health indicator">
+    <dt id="health-indicator">Health indicator<a class="headerlink" href="#health-indicator" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A <code>HealthIndicator</code> is a bean that reports the up/down status of one dependency or subsystem — a database, message broker, or disk — which the <a href="#actuator">Actuator</a>'s <code>/health</code> endpoint then aggregates into one overall status. Spring Boot auto-configures indicators for common dependencies already on the <a href="#classpath">classpath</a>, such as a <code>DataSource</code> or Redis connection, and you can add your own by implementing the interface.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Component
+public class OrderQueueHealthIndicator implements HealthIndicator {
+
+    @Override
+    public Health health() {
+        return isQueueReachable()
+                ? Health.up().build()
+                : Health.down().withDetail("reason", "queue unreachable").build();
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="hexagonal architecture (ports and adapters)">
+    <dt id="hexagonal-architecture">Hexagonal architecture (ports and adapters)<a class="headerlink" href="#hexagonal-architecture" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Hexagonal architecture isolates business logic behind interfaces ("ports") that the domain defines and owns, with "adapters" — a REST controller, a JPA repository, a message consumer — plugged in from the outside to implement or call them. Unlike the typical <a href="#layered-architecture">layered architecture</a>, the domain doesn't depend on Spring or the database at all, so its rules can be unit-tested as plain objects with no container and swapped onto a different framework or datastore later. The trade-off is upfront cost: extra interfaces and mapping code between each layer, which only pays for itself once business logic is complex enough that isolating and testing it in isolation is worth the ceremony — a simple CRUD service usually isn't.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// Port: defined by the domain, no Spring or JPA import in sight
+interface OrderRepository {
+    void save(Order order);
+}
+
+// Adapter: implements the port, depends on JPA — the domain never sees this class
+@Repository
+class JpaOrderRepository implements OrderRepository {
+    private final OrderJpaEntityRepository jpa;
+
+    public void save(Order order) {
+        jpa.save(OrderEntity.from(order));
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="idempotency">
+    <dt id="idempotency">Idempotency<a class="headerlink" href="#idempotency" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>An operation is idempotent if calling it once has the same effect as calling it many times — <code>PUT /orders/5 {status: "shipped"}</code> is idempotent (setting the same status repeatedly doesn't change the outcome), while <code>POST /orders</code> typically isn't (each call creates a new order). Idempotency matters most when <a href="#retryable">retries</a> are involved: a client that times out waiting for a response has no way to know if the request actually succeeded, so it must retry, and only an idempotent operation (or one guarded by a client-supplied idempotency key the server deduplicates on) makes that retry safe rather than a duplicate charge or a duplicate order.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@PostMapping("/payments")
+Payment charge(@RequestHeader("Idempotency-Key") String key, @RequestBody ChargeRequest request) {
+    return paymentRepository.findByIdempotencyKey(key)
+            .orElseGet(() -&gt; processCharge(key, request)); // a retried request with the same key is a no-op
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="immutability (final fields, defensive copying)">
+    <dt id="immutability">Immutability (final fields, defensive copying)<a class="headerlink" href="#immutability" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>An object is truly immutable when none of its state can change after construction — every field <code>final</code>, no setters, and no leaking a reference to an internal mutable field like a <code>List</code> or <code>Date</code> that a caller could then mutate from outside. Returning a defensive copy (or an unmodifiable wrapper) instead of the field itself closes that hole. Immutable objects are automatically thread-safe with no locking needed, since there's no mutable state for two threads to race over — which is also why <a href="#records">records</a> and <a href="#dto">DTOs</a> lean on immutability by default.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">final class Order {
+    private final List&lt;Item&gt; items;
+
+    Order(List&lt;Item&gt; items) {
+        this.items = List.copyOf(items); // defensive copy — caller can't mutate it afterward
+    }
+
+    List&lt;Item&gt; items() {
+        return items; // already unmodifiable, safe to hand out directly
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="inner class vs. static nested class">
+    <dt id="inner-vs-nested-classes">Inner class vs. static nested class<a class="headerlink" href="#inner-vs-nested-classes" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A non-static inner class holds an implicit reference to the enclosing instance that created it, so it can access the outer object's fields directly but can't exist without one — you construct it as <code>outer.new Inner()</code>. A <code>static</code> nested class holds no such reference and behaves like any independent top-level class that just happens to be scoped inside another one for organization. The implicit reference is the trap: an inner class instance kept alive elsewhere (in a listener, a cache) transitively keeps its entire outer instance alive too, a subtle memory leak that a static nested class doesn't have.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class Outer {
+    class Inner { }        // holds an implicit reference to its Outer instance
+    static class Nested { } // fully independent — no reference to any Outer instance
+}
+
+Outer outer = new Outer();
+Outer.Inner inner = outer.new Inner();     // needs an Outer instance to construct
+Outer.Nested nested = new Outer.Nested();  // doesn't</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="integer caching (-128 to 127)">
+    <dt id="integer-caching">Integer caching (-128 to 127)<a class="headerlink" href="#integer-caching" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Autoboxing a small <code>int</code> into an <code>Integer</code> via <code>Integer.valueOf()</code> (which is what happens implicitly, not <code>new Integer()</code>) returns a cached, shared instance for values from -128 to 127, but a freshly allocated object outside that range — so <code>==</code> comparison on boxed integers appears to work by coincidence for small numbers and silently breaks for larger ones. It's a favorite trick question precisely because the code looks identical either way; the fix is the same as with strings: always compare boxed numeric types with <code>.equals()</code>, never <code>==</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Integer a = 100, b = 100;
+Integer x = 200, y = 200;
+
+System.out.println(a == b); // true — both hit the cached -128..127 pool
+System.out.println(x == y); // false — outside the cache, two distinct objects</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="inversion of control (ioc)">
+    <dt id="inversion-of-control">Inversion of control (IoC)<a class="headerlink" href="#inversion-of-control" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Inversion of control is the principle of handing decisions about object creation and wiring to a framework instead of a program driving them itself — the framework calls into your code, rather than your code calling into the framework. Spring's <a href="#application-context">container</a> is an IoC container: it constructs <a href="#bean">beans</a> and supplies their dependencies via <a href="#dependency-injection">dependency injection</a>, so your classes stay unaware of how or when they're instantiated.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// Without IoC: this class controls its own dependency
+class OrderService {
+    private final PaymentClient client = new PaymentClient();
+}
+
+// With IoC: the container controls it and hands it in
+class OrderService {
+    OrderService(PaymentClient client) { /* ... */ }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="java memory model (volatile / happens-before)">
+    <dt id="java-memory-model">Java Memory Model (volatile / happens-before)<a class="headerlink" href="#java-memory-model" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The Java Memory Model defines what visibility guarantees one thread has into another thread's writes — without it, a compiler or CPU is free to reorder or cache operations in ways that are invisible and legal in a single thread but break multi-threaded code in ways that are notoriously hard to reproduce. <code>volatile</code> guarantees that a write to a field becomes immediately visible to every thread that reads it afterward (a "happens-before" edge), but it does not make compound operations like <code>count++</code> atomic — for that you still need <code>synchronized</code> or an <code>AtomicInteger</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">private volatile boolean running = true; // visibility guaranteed
+
+void stop() { running = false; }          // written by one thread
+
+void loop() {
+    while (running) { /* ... */ }         // read by another thread — sees the write promptly
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="java platform module system (jpms)">
+    <dt id="java-module-system">Java Platform Module System (JPMS)<a class="headerlink" href="#java-module-system" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Introduced in Java 9, a module (declared in <code>module-info.java</code>) explicitly states which packages it <code>exports</code> for other modules to use and which modules it <code>requires</code>, giving strong encapsulation at the JVM level — a package not exported is genuinely inaccessible from outside the module, even via reflection, unlike the classpath's all-or-nothing visibility. Adoption across the ecosystem has been slow, though, since it requires every dependency in a chain to also be modularized correctly; most Spring Boot applications still run on the plain <a href="#classpath">classpath</a> rather than the module path.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// module-info.java
+module com.example.orders {
+    requires spring.context;
+    exports com.example.orders.api; // only this package is visible to other modules
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="layered architecture (controller-service-repository)">
+    <dt id="layered-architecture">Layered architecture (Controller-Service-Repository)<a class="headerlink" href="#layered-architecture" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The Controller-Service-Repository split is the default way Spring web applications separate concerns: controllers translate HTTP in and out, services hold business logic and transaction boundaries, and repositories talk to storage — each layer only calls the one below it. It isn't enforced by the framework and isn't the only valid structure (hexagonal and package-by-feature are common alternatives), but it's the pattern nearly every Spring tutorial defaults to because it maps cleanly onto Spring's stereotype <a href="#annotation">annotations</a> and keeps each class's job — and its tests — narrow.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@RestController
+class OrderController {
+    private final OrderService service; // delegates, doesn't decide
+
+    @PostMapping("/orders")
+    Order create(@RequestBody OrderRequest request) {
+        return service.placeOrder(request);
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="lombok (@data, @builder)">
+    <dt id="lombok">Lombok (@Data, @Builder)<a class="headerlink" href="#lombok" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Lombok generates boilerplate — getters, setters, constructors, <code>equals()</code>/<code>hashCode()</code>, a fluent builder — at compile time via annotation processing, so the source file stays short while the compiled class still has all the usual methods. It predates <a href="#records">records</a>, which now cover the same ground for simple immutable data natively, with no extra build-tool plugin or IDE integration required — which is why new code increasingly reaches for a record instead of <code>@Data</code>, reserving Lombok for mutable classes or builders that records can't express.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Data // generates getters, setters, equals(), hashCode(), toString() — none written by hand
+@Builder
+class Order {
+    Long id;
+    BigDecimal total;
+}
+
+Order order = Order.builder().id(1L).total(BigDecimal.TEN).build();</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="mdc / correlation id">
+    <dt id="mdc-correlation-id">MDC / correlation ID<a class="headerlink" href="#mdc-correlation-id" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The Mapped Diagnostic Context is a thread-local map that a logging framework automatically includes in every log line written from that thread, without changing every individual log statement — putting a request's correlation ID into MDC once, at the start of request handling, means every subsequent log line from anywhere in that request's call stack carries it, making it possible to grep one request's complete story out of an otherwise interleaved, concurrent log stream. Like other <a href="#thread-local-context"><code>ThreadLocal</code>-based context</a>, it doesn't survive a hop to a different thread unless it's explicitly propagated.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class CorrelationIdFilter implements Filter {
+    public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) {
+        MDC.put("correlationId", UUID.randomUUID().toString());
+        try {
+            chain.doFilter(req, res); // every log line downstream now includes this correlationId
+        } finally {
+            MDC.clear();
+        }
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="method overloading vs. overriding">
+    <dt id="overloading-vs-overriding">Method overloading vs. overriding<a class="headerlink" href="#overloading-vs-overriding" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Overloading picks which method to call at compile time, based on the declared (static) type of the arguments; overriding picks which implementation actually runs at runtime, based on the object's real (dynamic) type, regardless of the variable's declared type. This split is why passing <code>null</code> to an overloaded method can call an unexpected overload — the compiler resolves overloading using only the static type it can see — while calling an overridden method through a parent-typed reference still correctly runs the subclass's version.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class Animal { void speak() { System.out.println("..."); } }
+class Dog extends Animal { @Override void speak() { System.out.println("Woof"); } }
+
+Animal a = new Dog();
+a.speak(); // "Woof" — overriding resolves by the object's real type, not the variable's declared type</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="method references">
+    <dt id="method-references">Method references<a class="headerlink" href="#method-references" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A method reference is shorthand for a lambda that does nothing but call an existing method — <code>String::toUpperCase</code> instead of <code>s -&gt; s.toUpperCase()</code>. There are four flavors: a static method (<code>Integer::parseInt</code>), an instance method on a particular object (<code>myList::add</code>), an instance method on an arbitrary object of a type supplied as the parameter (<code>String::toUpperCase</code>, where the first lambda argument becomes the receiver), and a constructor (<code>ArrayList::new</code>) — the compiler tells them apart from context, which is also why the same <code>::</code> syntax can look confusingly different across cases.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">list.stream()
+    .map(String::toUpperCase)      // instance method on the stream element itself
+    .forEach(System.out::println); // instance method on a specific object (System.out)</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="micrometer metrics (counter, timer, gauge)">
+    <dt id="micrometer-metrics">Micrometer metrics (Counter, Timer, Gauge)<a class="headerlink" href="#micrometer-metrics" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Micrometer is a vendor-neutral metrics facade — the "SLF4J for metrics" — that Spring Boot <a href="#actuator">Actuator</a> uses so application code records metrics once and can ship them to Prometheus, Datadog, or CloudWatch just by swapping a dependency, with no code changes. A <code>Counter</code> only ever goes up (requests served, errors thrown); a <code>Gauge</code> reports a value that can go up or down (active connections, queue size); a <code>Timer</code> records both the count and duration distribution of an operation, which is what backs the auto-generated HTTP request latency metrics.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Autowired MeterRegistry registry;
+
+Counter ordersPlaced = registry.counter("orders.placed");
+ordersPlaced.increment(); // recorded regardless of which monitoring backend is actually configured</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="mockmvc">
+    <dt id="mockmvc">MockMvc<a class="headerlink" href="#mockmvc" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>MockMvc</code> sends simulated HTTP requests straight into Spring MVC's dispatch machinery — no real servlet container, no real network socket — while still exercising the full request-handling pipeline: routing, argument binding, validation, and serialization. Paired with <a href="#test-slice"><code>@WebMvcTest</code></a>, it's the standard way to test a controller's HTTP contract in isolation, fast, without paying for a running server.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@WebMvcTest(OrderController.class)
+class OrderControllerTest {
+    @Autowired MockMvc mockMvc;
+
+    @Test
+    void returns404ForMissingOrder() throws Exception {
+        mockMvc.perform(get("/orders/999"))
+               .andExpect(status().isNotFound());
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="monolith vs. microservices">
+    <dt id="monolith-vs-microservices">Monolith vs. microservices<a class="headerlink" href="#monolith-vs-microservices" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A monolith ships and scales as one deployable unit — simpler to develop, test, and debug, since everything runs in one process with no network calls between components. Microservices split that unit into independently deployable services, trading that simplicity for independent scaling and deployment, at the cost of network latency, distributed failure modes, and much heavier operational overhead (service discovery, distributed tracing, eventual consistency). Spring Boot itself is architecture-agnostic; Spring Cloud adds the pieces — discovery, config, circuit breakers — needed once you do split up. Most teams are better served starting with a monolith (or a "modular monolith" with clean internal boundaries) and only extracting services once a real scaling or team-ownership problem shows up.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// A modular monolith: separate packages with enforced boundaries,
+// but still one deployable JAR — no network hop between "services".
+com.example.orders.OrderService;
+com.example.inventory.InventoryService; // called in-process, not over HTTP</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="n+1 query problem">
+    <dt id="n-plus-one">N+1 query problem<a class="headerlink" href="#n-plus-one" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The N+1 problem happens when fetching a list of parent entities triggers one query for the parents, then a lazy-loaded association fires one additional query per parent to fetch its children — 1 + N queries where 1 would do. It's easy to introduce accidentally with JPA/Hibernate's default lazy <a href="#scope">scope</a> for collections, and it only shows up under real data volume, which is why it's a favorite interview question. Fixes include a <code>JOIN FETCH</code> in the query, <code>@EntityGraph</code>, batch fetching, or projecting straight to a <a href="#dto">DTO</a>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// Triggers 1 query for posts, then N queries — one per post — for comments
+List&lt;Post&gt; posts = postRepository.findAll();
+posts.forEach(p -&gt; p.getComments().size());
+
+// Fixed: one query total, via a fetch join
+@Query("select p from Post p join fetch p.comments")
+List&lt;Post&gt; findAllWithComments();</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="oauth2 / jwt">
+    <dt id="oauth2-jwt">OAuth2 / JWT<a class="headerlink" href="#oauth2-jwt" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>OAuth2 is a protocol for one application to get limited, delegated access to a resource on a user's behalf without ever seeing their password — it defines roles (resource owner, client, authorization server, resource server) and flows for issuing an access token. A JWT (JSON Web Token) is one common *format* for that token: a signed, Base64-encoded blob containing claims (user ID, roles, expiry) that a resource server can verify and trust without calling back to the authorization server for every request — the two are often used together but are independent concepts, and OAuth2 doesn't require JWTs at all.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bean
+SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    return http.oauth2ResourceServer(oauth2 -&gt; oauth2.jwt(Customizer.withDefaults()))
+        .build(); // validates the JWT's signature and claims on every incoming request
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="optimistic vs. pessimistic locking">
+    <dt id="optimistic-vs-pessimistic-locking">Optimistic vs. pessimistic locking<a class="headerlink" href="#optimistic-vs-pessimistic-locking" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Optimistic locking assumes conflicts are rare: it reads data without locking anything, then checks a <code>@Version</code> column at write time and throws if another transaction updated the row first, so the caller can retry. Pessimistic locking assumes conflicts are common: it takes a database-level lock at read time (<code>SELECT ... FOR UPDATE</code>), blocking every other transaction from touching that row until it's released. Optimistic locking scales better and is the usual default, since most rows aren't contended; pessimistic locking trades that throughput for a guarantee that no other transaction can slip in, which matters when conflicts are frequent and retries would be expensive — bank transfers on the same account, for instance.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Entity
+class Account {
+    @Id Long id;
+    BigDecimal balance;
+
+    @Version
+    Long version; // update fails with OptimisticLockException if this changed since it was read
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="optional">
+    <dt id="optional">Optional<a class="headerlink" href="#optional" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>Optional&lt;T&gt;</code> wraps a value that might be absent, forcing callers to explicitly handle the empty case instead of silently risking a <code>NullPointerException</code>. It's easy to misuse, though: wrapping a field in <code>Optional</code> (rather than just a method's return type), calling <code>.get()</code> without checking <code>.isPresent()</code> first, or using it as a method parameter all defeat its purpose and are widely considered anti-patterns — its intended use is narrowly as a return type communicating "this might not have a value."</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Optional&lt;User&gt; findByEmail(String email) { /* ... */ }
+
+// Idiomatic: chain through it, never call .get() blindly
+String name = findByEmail(email)
+        .map(User::getName)
+        .orElse("Guest");</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="optional / required=false injection">
+    <dt id="autowired-optional">Optional / required=false injection<a class="headerlink" href="#autowired-optional" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>By default, <code>@Autowired</code> fails startup with <code>NoSuchBeanDefinitionException</code> if no matching <a href="#bean">bean</a> exists — Spring treats a dependency as mandatory unless told otherwise. Wrapping the injected type in <code>Optional&lt;T&gt;</code>, or setting <code>@Autowired(required = false)</code>, tells Spring that the dependency is genuinely optional, so the application starts successfully with an empty <code>Optional</code> (or a <code>null</code> field) instead, and the class is responsible for handling its absence explicitly rather than assuming it's always there.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Service
+class NotificationService {
+    private final Optional&lt;SmsGateway&gt; smsGateway; // fine if no SmsGateway bean exists at all
+
+    NotificationService(Optional&lt;SmsGateway&gt; smsGateway) {
+        this.smsGateway = smsGateway;
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@order / ordered">
+    <dt id="ordered-interface">@Order / Ordered<a class="headerlink" href="#ordered-interface" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>When Spring collects multiple beans of the same type — a list of <code>HandlerInterceptor</code>s, a chain of <code>BeanPostProcessor</code>s — their relative order usually matters, and by default it's unspecified. <code>@Order(n)</code> (or implementing the <code>Ordered</code> interface) declares a priority, lower values running first, so behavior like a logging filter always executing before a security filter doesn't depend on incidental bean registration order.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Component
+@Order(1)
+class LoggingFilter implements Filter { /* runs before filters with a higher @Order value */ }
+
+@Component
+@Order(2)
+class AuthFilter implements Filter { /* runs after LoggingFilter */ }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="orphan removal">
+    <dt id="orphan-removal">Orphan removal<a class="headerlink" href="#orphan-removal" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>orphanRemoval = true</code> deletes a child entity when it's removed from its parent's collection or its reference to the parent is cleared — even if the parent entity itself is never deleted. This is easy to confuse with <a href="#cascade-types"><code>CascadeType.REMOVE</code></a>, which only deletes children when the *parent* is deleted; orphan removal instead reacts to the child being unlinked, which is exactly the behavior you want for a strictly-owned child like an order line that has no meaning detached from its order.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@OneToMany(mappedBy = "order", orphanRemoval = true)
+List&lt;OrderLine&gt; lines;
+
+order.getLines().remove(line); // deletes this OrderLine row at flush, even though the Order still exists</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="outbox pattern">
+    <dt id="outbox-pattern">Outbox pattern<a class="headerlink" href="#outbox-pattern" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Writing to a database and separately publishing a message about that write (e.g. to Kafka) isn't atomic — a crash between the two leaves the database updated but the message never sent, or vice versa. The outbox pattern fixes this by writing the event to an "outbox" table in the *same* local <a href="#transaction-propagation">transaction</a> as the business data, then a separate process reads that table and publishes each row to the message broker, retrying until it succeeds — turning an unreliable two-system write into one atomic database transaction plus a reliably-retried publish step.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Transactional
+void placeOrder(Order order) {
+    orderRepository.save(order);
+    outboxRepository.save(new OutboxEvent("OrderPlaced", order.getId())); // same transaction, same commit
+    // a separate poller publishes unpublished outbox rows to Kafka afterward
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="pageable / pagination and sorting">
+    <dt id="pageable">Pageable / pagination and sorting<a class="headerlink" href="#pageable" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Adding a <code>Pageable</code> parameter to a <a href="#spring-data-repository">Spring Data repository</a> method automatically adds paging and sorting to a query, with Spring Boot binding it from request parameters like <code>?page=0&amp;size=20&amp;sort=name,desc</code> with no extra code. The method's return type flips from <code>List&lt;T&gt;</code> to <code>Page&lt;T&gt;</code>, which carries the page's content plus metadata — total elements, total pages, whether a next page exists — that a <code>List</code> alone can't express.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">public interface OrderRepository extends JpaRepository&lt;Order, Long&gt; {
+    Page&lt;Order&gt; findByStatus(String status, Pageable pageable);
+}
+
+// GET /orders?status=SHIPPED&amp;page=0&amp;size=20&amp;sort=createdAt,desc
+Page&lt;Order&gt; page = orderRepository.findByStatus("SHIPPED", pageable);</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="password encoding (bcrypt)">
+    <dt id="password-encoding">Password encoding (BCrypt)<a class="headerlink" href="#password-encoding" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Passwords are never stored as plain text or even a plain hash — <code>PasswordEncoder</code> implementations like <code>BCryptPasswordEncoder</code> apply a deliberately slow, salted hashing algorithm, so that even a stolen database of hashes resists brute-force and rainbow-table attacks far better than a fast hash like plain SHA-256 would. Each call to <code>encode()</code> produces a different output for the same password (the salt is embedded in the result), which is why comparing passwords means calling <code>matches()</code> rather than re-hashing and comparing strings with <code>==</code> or <code>.equals()</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">PasswordEncoder encoder = new BCryptPasswordEncoder();
+String hash = encoder.encode("mypassword"); // different output every time — salt is embedded
+boolean valid = encoder.matches("mypassword", hash); // true — never compare hashes directly</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="pattern matching for switch">
+    <dt id="pattern-matching-switch">Pattern matching for switch<a class="headerlink" href="#pattern-matching-switch" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Modern <code>switch</code> can match on a value's type and shape, not just equality — a <code>case Circle c</code> branch both tests <code>instanceof</code> and binds the matched value to <code>c</code> in one step, eliminating the classic cast-after-<code>instanceof</code> boilerplate. Combined with <a href="#records">records</a> and <a href="#sealed-classes">sealed classes</a>, record patterns can even destructure the matched object's components directly in the case label.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Object shape = new Circle(5.0);
+
+String description = switch (shape) {
+    case Circle(double r) when r &gt; 10 -&gt; "big circle";
+    case Circle(double r) -&gt; "circle with radius " + r; // destructures the record directly
+    case Square(double side) -&gt; "square with side " + side;
+    default -&gt; "unknown shape";
+};</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="persistence context / entitymanager">
+    <dt id="persistence-context">Persistence context / EntityManager<a class="headerlink" href="#persistence-context" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The persistence context is a first-level cache of managed entities that an <code>EntityManager</code> tracks for the duration of one <a href="#transaction-propagation">transaction</a>: loading the same row twice within it returns the identical Java object both times, and any change to a managed entity's fields is automatically detected and flushed as an <code>UPDATE</code> at commit — without an explicit <code>save()</code> call — a mechanism called "dirty checking." This is also why calling a setter on an entity outside a transaction (or after the persistence context has closed) has no effect on the database at all; the change simply has nothing tracking or flushing it.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Transactional
+void updatePrice(Long orderId, BigDecimal newPrice) {
+    Order order = entityManager.find(Order.class, orderId); // now managed by the persistence context
+    order.setPrice(newPrice); // no explicit save() — dirty checking flushes this at commit
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@primary vs. @qualifier">
+    <dt id="primary-vs-qualifier">@Primary vs. @Qualifier<a class="headerlink" href="#primary-vs-qualifier" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>When two or more <a href="#bean">beans</a> match the type Spring needs to inject and it can't pick one, startup fails with <code>NoUniqueBeanDefinitionException</code>. <code>@Primary</code> on one candidate bean makes it the default whenever a type match is ambiguous; <code>@Qualifier</code> instead lets the injection point name exactly which bean it wants, overriding <code>@Primary</code> when both are present. <code>@Primary</code> is a one-time global choice made where the bean is declared, while <code>@Qualifier</code> is a per-injection-point choice made where the bean is used.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bean
+@Primary
+PaymentGateway defaultGateway() { return new StripeGateway(); }
+
+@Bean
+PaymentGateway backupGateway() { return new PaypalGateway(); }
+
+@Service
+class CheckoutService {
+    CheckoutService(@Qualifier("backupGateway") PaymentGateway gateway) { /* picks PayPal explicitly */ }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="problemdetail (rfc 7807)">
+    <dt id="problem-detail">ProblemDetail (RFC 7807)<a class="headerlink" href="#problem-detail" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>ProblemDetail</code> is Spring's built-in type for RFC 7807 "problem details" — a standardized JSON shape for API errors (<code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>, <code>instance</code>) instead of every team inventing its own ad hoc error format. Returning one from an <a href="#controller-advice"><code>@ExceptionHandler</code></a> gives API consumers a predictable, machine-parseable error contract across every endpoint, rather than a different shape per controller.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@ExceptionHandler(OrderNotFoundException.class)
+ProblemDetail handleNotFound(OrderNotFoundException ex) {
+    ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
+    problem.setDetail(ex.getMessage());
+    return problem; // serializes as a standardized application/problem+json body
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="profile">
+    <dt id="profile">Profile<a class="headerlink" href="#profile" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A profile is a named label — <code>dev</code>, <code>test</code>, <code>prod</code>, and so on — used to conditionally activate <a href="#bean">beans</a> or property values for a particular environment. A bean annotated <code>@Profile("dev")</code> is only registered when that profile is active, and <code>application-{profile}.yml</code> files let you override <a href="#externalized-configuration">externalized configuration</a> per environment.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bean
+@Profile("dev")
+DataSource devDataSource() {
+    return new EmbeddedDatabaseBuilder().setType(H2).build();
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="proxy">
+    <dt id="proxy">Proxy<a class="headerlink" href="#proxy" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A proxy is an object Spring generates at runtime that wraps a real <a href="#bean">bean</a> and intercepts calls to it, used to implement cross-cutting behavior like <code>@Transactional</code>, <code>@Cacheable</code>, or <code>@Async</code> without touching the bean's own code. By default Spring creates a CGLIB subclass proxy for concrete classes or a JDK dynamic proxy for interfaces — which is also why calling an <code>@Transactional</code> method from another method within the same class bypasses the proxy and silently skips the behavior.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Service
+public class AccountService {
+
+    @Transactional
+    public void transfer(Account from, Account to, BigDecimal amount) {
+        // runs inside a transaction managed by a proxy around this bean
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="rate limiting">
+    <dt id="rate-limiting">Rate limiting<a class="headerlink" href="#rate-limiting" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Rate limiting caps how many requests a client can make in a given time window, protecting a service from being overwhelmed by a runaway client, a bug in a retry loop, or deliberate abuse — the common algorithms are the token bucket (allows controlled bursts up to a capacity) and the sliding window (a smoother, stricter average rate over time). It's typically enforced at the <a href="#api-gateway">API gateway</a> so every downstream service benefits without implementing it individually, and a limited client gets back a <code>429 Too Many Requests</code> rather than being served slowly or dropped silently.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">spring:
+  cloud:
+    gateway:
+      routes:
+        - id: orders-service
+          uri: lb://orders-service
+          filters:
+            - name: RequestRateLimiter
+              args: { redis-rate-limiter.replenishRate: 10, redis-rate-limiter.burstCapacity: 20 }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="reactive vs. servlet stack (webflux vs. spring mvc)">
+    <dt id="reactive-vs-servlet">Reactive vs. servlet stack (WebFlux vs. Spring MVC)<a class="headerlink" href="#reactive-vs-servlet" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Spring MVC runs on the servlet stack's thread-per-request model — one thread is blocked for the full duration of each request, including any time spent waiting on a database or downstream call — while Spring WebFlux runs on a small event loop that never blocks, letting a handful of threads serve thousands of concurrent requests. The trade-off is complexity: WebFlux only pays off when the whole chain is non-blocking end to end, since a reactive controller calling a blocking JDBC repository adds overhead without removing the bottleneck. Since Spring Boot 3.2, <a href="#virtual-threads">virtual threads</a> offer a third option — ordinary blocking MVC code that scales like WebFlux without being rewritten reactively.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// Spring MVC: this thread blocks until the row comes back
+@GetMapping("/orders/{id}")
+Order get(@PathVariable Long id) {
+    return repository.findById(id).orElseThrow();
+}
+
+// WebFlux: the thread is freed immediately; a callback resumes the response later
+@GetMapping("/orders/{id}")
+Mono&lt;Order&gt; get(@PathVariable Long id) {
+    return repository.findById(id);
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="records">
+    <dt id="records">Records<a class="headerlink" href="#records" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A record is a compact way to declare an immutable data carrier: <code>record Point(int x, int y) {}</code> generates a canonical constructor, private final fields, accessor methods named after the fields (not <code>getX()</code>, just <code>x()</code>), and matching <code>equals()</code>/<code>hashCode()</code>/<code>toString()</code> implementations for free. They can't extend another class (they implicitly extend <code>Record</code>) and every field is final, which is the trade-off for all that generated boilerplate disappearing — records are for plain data, not for objects that need mutable state or inheritance.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">record Point(int x, int y) {}
+
+Point p1 = new Point(1, 2);
+Point p2 = new Point(1, 2);
+System.out.println(p1.equals(p2)); // true — generated equals() compares fields
+System.out.println(p1.x());        // 1 — accessor, not getX()</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="reflection">
+    <dt id="reflection">Reflection<a class="headerlink" href="#reflection" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Reflection lets code inspect and manipulate classes, methods, and fields at runtime — calling a method by name, reading a private field, or instantiating a class known only as a <code>String</code> — instead of everything being resolved at compile time. It's what makes frameworks like Spring possible at all (scanning classes for <a href="#annotation">annotations</a>, instantiating <a href="#bean">beans</a> generically), but it bypasses normal compile-time type checking, is noticeably slower than direct calls, and is exactly the kind of dynamic class discovery that doesn't work in a <a href="#graalvm-native-image">GraalVM native image</a> without extra configuration telling the compiler what to keep.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Class&lt;?&gt; clazz = Class.forName("com.example.GreetingService");
+Object instance = clazz.getDeclaredConstructor().newInstance();
+Method greet = clazz.getMethod("greet");
+greet.invoke(instance); // calls instance.greet() without the compiler ever seeing that type</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="relaxed binding">
+    <dt id="relaxed-binding">Relaxed binding<a class="headerlink" href="#relaxed-binding" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Relaxed binding lets <a href="#configuration-properties"><code>@ConfigurationProperties</code></a> match an external property name to a Java field name even when their casing or word separators differ — so <code>my-app.display-name</code>, <code>MYAPP_DISPLAYNAME</code>, and <code>myApp.displayName</code> can all bind to the same <code>displayName</code> field. This is what makes kebab-case YAML keys, upper-snake-case environment variables, and camelCase Java fields all interchangeable without extra configuration.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">my-app:
+  display-name: Demo # binds to displayName on MyAppProperties</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@requestparam vs. @pathvariable vs. @requestbody">
+    <dt id="request-mapping-annotations">@RequestParam vs. @PathVariable vs. @RequestBody<a class="headerlink" href="#request-mapping-annotations" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>These three pull incoming data from three different parts of an HTTP request: <code>@PathVariable</code> extracts a segment of the URL path itself (<code>/orders/{id}</code>), <code>@RequestParam</code> reads a query string or form parameter (<code>?status=shipped</code>), and <code>@RequestBody</code> deserializes the entire request body — typically JSON — into a Java object via an <code>HttpMessageConverter</code>. Mixing them up is a common beginner error, since all three can look similar in a method signature but bind to completely different parts of the request.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@GetMapping("/orders/{id}")
+Order get(@PathVariable Long id,
+          @RequestParam(required = false) String status) { /* ... */ }
+
+@PostMapping("/orders")
+Order create(@RequestBody CreateOrderRequest request) { /* deserialized from the JSON body */ }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="resource abstraction">
+    <dt id="resource-abstraction">Resource abstraction<a class="headerlink" href="#resource-abstraction" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Spring's <code>Resource</code> interface wraps "a thing that can be read as a stream" behind one API, regardless of whether the underlying location is a file on disk, a <a href="#classpath">classpath</a> entry, a URL, or a byte array — so code that needs to read a template or a config file doesn't need separate branches for "is this running from a jar or from the filesystem?" A prefix like <code>classpath:</code>, <code>file:</code>, or <code>https:</code> in a location string tells Spring which <code>Resource</code> implementation to resolve it with.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Value("classpath:templates/email.html")
+Resource template; // resolved whether the app is running from an IDE, a jar, or a native image
+
+String content = new String(template.getInputStream().readAllBytes());</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@responsestatus">
+    <dt id="response-status">@ResponseStatus<a class="headerlink" href="#response-status" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>@ResponseStatus</code> sets the HTTP status code a controller method or exception should produce declaratively, instead of building a <code>ResponseEntity</code> by hand every time. Placed on an exception class, it means simply *throwing* that exception is enough for Spring to translate it into the right status code automatically — a <code>NotFoundException</code> annotated <code>@ResponseStatus(HttpStatus.NOT_FOUND)</code> needs no <a href="#controller-advice"><code>@ExceptionHandler</code></a> at all for the basic case.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@ResponseStatus(HttpStatus.NOT_FOUND)
+class OrderNotFoundException extends RuntimeException {
+    OrderNotFoundException(Long id) { super("Order " + id + " not found"); }
+}
+// throwing this anywhere in a controller automatically produces a 404 response</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@retryable (retry pattern)">
+    <dt id="retryable">@Retryable (retry pattern)<a class="headerlink" href="#retryable" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>@Retryable</code> (from Spring Retry) re-invokes a method automatically if it throws a specified exception, up to a configured number of attempts, typically with a backoff delay between them — turning a manual <code>try</code>/<code>catch</code>/loop into one declarative annotation. It's meant for genuinely transient failures — a flaky network call, a momentarily unavailable downstream service — not for bugs or permanent failures, since blindly retrying something that will never succeed just wastes time and load.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Retryable(retryFor = TransientDataAccessException.class, maxAttempts = 3, backoff = @Backoff(delay = 500))
+void syncInventory() {
+    inventoryClient.sync(); // retried up to 3 times, 500ms apart, only on this transient exception type
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="saga pattern">
+    <dt id="saga-pattern">Saga pattern<a class="headerlink" href="#saga-pattern" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A saga coordinates a multi-step business transaction that spans several <a href="#monolith-vs-microservices">microservices</a> — each with its own database — where a normal ACID transaction can't reach across service boundaries. Each step has a matching compensating action; if step three of five fails, the saga runs the compensations for steps one and two in reverse to undo their effects, trading the all-or-nothing guarantee of a database transaction for eventual consistency across services instead.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">// If reserveInventory() fails, the compensation undoes chargePayment() —
+// no distributed transaction ties these two services together
+void placeOrder(Order order) {
+    chargePayment(order);
+    try {
+        reserveInventory(order);
+    } catch (Exception e) {
+        refundPayment(order); // compensating action, not a database rollback
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="scope">
+    <dt id="scope">Scope<a class="headerlink" href="#scope" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A bean's scope determines how many instances the <a href="#application-context">container</a> creates and how long each one lives. <code>singleton</code> — one shared instance per container, the default — and <code>prototype</code> — a new instance every time the bean is requested — are the two most common; web applications also add <code>request</code> and <code>session</code> scopes tied to the HTTP lifecycle.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bean
+@Scope("prototype")
+ReportBuilder reportBuilder() {
+    return new ReportBuilder();
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="scoped proxy">
+    <dt id="scoped-proxy">Scoped proxy<a class="headerlink" href="#scoped-proxy" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Injecting a <code>request</code>- or <code>session</code>-scoped bean directly into a singleton is a problem: the singleton is only constructed once, so it would get frozen holding whichever request's instance happened to exist at startup. A scoped proxy solves this by injecting a lightweight stand-in instead — every call through the proxy looks up the real, currently-active instance for the calling thread before delegating — so the singleton behaves as if it holds the narrower-scoped bean directly, without ever caching a stale one.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bean
+@Scope(value = "request", proxyMode = ScopedProxyMode.TARGET_CLASS)
+ShoppingCart shoppingCart() { return new ShoppingCart(); }
+
+@Service // singleton, constructed once — yet always sees the current request's cart
+class CheckoutService {
+    CheckoutService(ShoppingCart cart) { /* actually holds a proxy, not a fixed instance */ }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="sealed classes">
+    <dt id="sealed-classes">Sealed classes<a class="headerlink" href="#sealed-classes" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A <code>sealed</code> class or interface names exactly which classes are allowed to extend or implement it via a <code>permits</code> clause, closing off inheritance to everyone else — the opposite of Java's usual open-by-default extensibility. The payoff shows up with pattern matching: since the compiler knows the complete, fixed set of subtypes, a <code>switch</code> over a sealed type can be checked for exhaustiveness at compile time, catching a missing case instead of failing silently at runtime.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">sealed interface Shape permits Circle, Square {}
+record Circle(double radius) implements Shape {}
+record Square(double side) implements Shape {}
+
+double area(Shape shape) {
+    return switch (shape) {
+        case Circle c -&gt; Math.PI * c.radius() * c.radius();
+        case Square s -&gt; s.side() * s.side();
+        // no default needed — the compiler knows these are the only two cases
+    };
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="securityfilterchain / @preauthorize">
+    <dt id="security-filter-chain">SecurityFilterChain / @PreAuthorize<a class="headerlink" href="#security-filter-chain" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A <code>SecurityFilterChain</code> is the ordered list of servlet filters — authentication, CSRF checks, authorization — that every incoming request passes through before it reaches a controller; Spring Boot auto-configures one the moment <code>spring-boot-starter-security</code> is on the <a href="#classpath">classpath</a>. <code>@PreAuthorize</code> complements it at the method level, evaluating a Spring Expression Language condition against the current user's authorities before the method runs, so authorization rules can sit next to the business logic they protect instead of living only in the URL-level filter chain.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Bean
+SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    return http.authorizeHttpRequests(auth -&gt; auth
+            .requestMatchers("/public/**").permitAll()
+            .anyRequest().authenticated())
+        .build();
+}
+
+@PreAuthorize("hasRole('ADMIN')")
+void deleteOrder(Long id) { /* ... */ }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="self-invocation problem">
+    <dt id="self-invocation">Self-invocation problem<a class="headerlink" href="#self-invocation" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Spring's <a href="#proxy">proxy</a>-based AOP only intercepts calls that arrive from outside a bean — when a method calls another method on <code>this</code> directly, the call never passes back through the proxy, so <code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code>, and every other proxy-based annotation silently does nothing on that inner call. It's one of the most common "why isn't my annotation working" bugs in Spring, and the usual fixes are moving the inner method to a separate bean, injecting the bean into itself, or switching to AspectJ compile-time weaving, which doesn't rely on a proxy at all.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Service
+public class OrderService {
+
+    public void placeOrder(Order order) {
+        save(order); // calls "this.save(...)" directly — the @Transactional proxy is bypassed
+    }
+
+    @Transactional
+    public void save(Order order) { /* runs with NO transaction when called from placeOrder() */ }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="serialization (transient, serialversionuid)">
+    <dt id="serialization">Serialization (transient, serialVersionUID)<a class="headerlink" href="#serialization" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Implementing <code>Serializable</code> lets an object be converted to a byte stream and reconstructed later — across a network, or written to disk — using Java's built-in reflection-based mechanism. <code>transient</code> marks a field to be skipped entirely during serialization (for a password, a cache, or anything that can't or shouldn't survive the round trip), and <code>serialVersionUID</code> is a version stamp you declare explicitly; without it, the JVM generates one from the class's structure, so a trivial code change on one side can silently make previously-serialized objects unreadable on the other.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class Session implements Serializable {
+    private static final long serialVersionUID = 1L; // pin the version explicitly
+
+    private String userId;
+    private transient String cachedToken; // never serialized — recomputed after deserialization
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="server-sent events (sse)">
+    <dt id="server-sent-events">Server-Sent Events (SSE)<a class="headerlink" href="#server-sent-events" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Server-Sent Events push a one-way stream of updates from server to client over a single long-lived HTTP connection — simpler than a <a href="#websocket">WebSocket</a> because it's plain HTTP with automatic browser-side reconnection built in, but one-directional only, which makes it a good fit for things like a live progress feed or notification stream where the client never needs to talk back over the same connection. Spring MVC returns one as a <code>SseEmitter</code>, or WebFlux as a <code>Flux&lt;ServerSentEvent&lt;T&gt;&gt;</code>, streaming events as they occur rather than the client polling for them.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@GetMapping(value = "/orders/{id}/events", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+SseEmitter streamOrderEvents(@PathVariable Long id) {
+    SseEmitter emitter = new SseEmitter();
+    orderEventBus.subscribe(id, event -&gt; emitter.send(event)); // pushed to the client as they happen
+    return emitter;
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="service discovery (eureka)">
+    <dt id="service-discovery">Service discovery (Eureka)<a class="headerlink" href="#service-discovery" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>In a <a href="#monolith-vs-microservices">microservices</a> deployment where instances scale up and down and get rescheduled to new IPs constantly, hardcoding hostnames doesn't work — service discovery solves it by having each instance register itself with a shared registry (Eureka is Spring Cloud's default) on startup, and having callers ask the registry for a current, healthy instance list instead of a fixed address. It pairs naturally with client-side load balancing, spreading calls across whichever instances the registry currently reports as available.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="specification (dynamic queries)">
+    <dt id="specification">Specification (dynamic queries)<a class="headerlink" href="#specification" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A <code>Specification&lt;T&gt;</code> builds a JPA query programmatically out of composable predicates, for cases where the set of filters isn't known until runtime — a search form with a dozen optional fields would otherwise need a combinatorial explosion of <a href="#spring-data-repository">derived query method</a> names. Specifications combine with <code>.and()</code>/<code>.or()</code>, so a query is assembled only from the filters actually supplied, instead of one giant method covering every possible combination.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Specification&lt;Order&gt; hasStatus(String status) =
+    (root, query, cb) -&gt; status == null ? null : cb.equal(root.get("status"), status);
+
+Specification&lt;Order&gt; spec = hasStatus(status).and(hasCustomerId(customerId));
+List&lt;Order&gt; orders = orderRepository.findAll(spec); // only the non-null filters are applied</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@springbootapplication">
+    <dt id="spring-boot-application">@SpringBootApplication<a class="headerlink" href="#spring-boot-application" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>@SpringBootApplication</code> is a convenience meta-annotation combining three others: <code>@SpringBootConfiguration</code> (marks the class as a <a href="#bean">bean</a> source), <code>@EnableAutoConfiguration</code> (turns on <a href="#auto-configuration">auto-configuration</a>), and <code>@ComponentScan</code> (turns on <a href="#component-scanning">component scanning</a> rooted at the annotated class's package). It's the single annotation placed on a Spring Boot application's main class.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="spring data repository (derived query methods)">
+    <dt id="spring-data-repository">Spring Data repository (derived query methods)<a class="headerlink" href="#spring-data-repository" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A Spring Data repository is an interface — extending <code>JpaRepository</code> or <code>CrudRepository</code> — that gets a working implementation generated for it at startup, with no class ever written by hand. Beyond the inherited CRUD methods, naming a method <code>findByLastNameAndActiveTrue</code> is enough for Spring Data to parse the name and generate the matching query, though anything more complex than a few conditions is usually clearer as an explicit <code>@Query</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">public interface OrderRepository extends JpaRepository&lt;Order, Long&gt; {
+    List&lt;Order&gt; findByStatusAndCustomerId(String status, Long customerId);
+
+    @Query("select o from Order o where o.total &gt; :minTotal")
+    List&lt;Order&gt; findExpensiveOrders(@Param("minTotal") BigDecimal minTotal);
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="spring expression language (spel)">
+    <dt id="spel">Spring Expression Language (SpEL)<a class="headerlink" href="#spel" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>SpEL is a small expression language, written as a string inside <code>#{...}</code>, that Spring evaluates at runtime rather than compile time — it can reference bean properties, call methods, and use operators, which is what powers <code>@Value("#{systemProperties['user.home']}")</code>, <code>@PreAuthorize("hasRole('ADMIN')")</code>, and <code>@Cacheable(key = "#userId")</code>. Because it's a full string evaluated dynamically, an unvalidated expression built from user input is a real injection risk, similar in spirit to building raw SQL from user input.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Value("#{2 * 10}") // evaluated at bean creation: 20
+private int computed;
+
+@PreAuthorize("#userId == authentication.principal.id") // references method arguments and context
+void updateProfile(Long userId) { /* ... */ }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="spring websocket / stomp">
+    <dt id="websocket">Spring WebSocket / STOMP<a class="headerlink" href="#websocket" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A WebSocket is a single, long-lived, full-duplex TCP connection — unlike HTTP, either side can push a message at any time with no new request needed, which is what a request/response protocol can't do without polling. Spring's WebSocket support layers STOMP (a lightweight messaging sub-protocol) on top, adding pub/sub semantics — clients subscribe to a destination like <code>/topic/orders</code>, and the server broadcasts to every subscriber — instead of every application reinventing message framing and routing over a raw socket.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Controller
+class OrderUpdatesController {
+    @MessageMapping("/orders/{id}/status")
+    @SendTo("/topic/orders/{id}")
+    OrderStatus updateStatus(@DestinationVariable Long id, StatusUpdate update) {
+        return process(id, update); // pushed to every client subscribed to that topic
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="springapplication">
+    <dt id="spring-application">SpringApplication<a class="headerlink" href="#spring-application" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>SpringApplication</code> is the class whose static <code>run()</code> method actually bootstraps a Spring Boot application: it creates the <a href="#application-context">container</a>, registers configuration sources, starts an <a href="#embedded-server">embedded server</a> if one is needed, and fires application events as startup proceeds. Calling it is normally the entire body of <code>main()</code>, generated for you by Spring Initializr on every new project.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">SpringApplication app = new SpringApplication(DemoApplication.class);
+app.setBannerMode(Banner.Mode.OFF);
+app.run(args);</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="@springboottest web environment modes">
+    <dt id="spring-boot-test-web-environment">@SpringBootTest web environment modes<a class="headerlink" href="#spring-boot-test-web-environment" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>@SpringBootTest</code> loads the full <a href="#application-context">container</a> for a true end-to-end test, and its <code>webEnvironment</code> attribute decides how much of the web stack comes with it: <code>MOCK</code> (the default) simulates the servlet environment without binding a real port, <code>RANDOM_PORT</code>/<code>DEFINED_PORT</code> start an actual <a href="#embedded-server">embedded server</a> you can hit with a real HTTP client, and <code>NONE</code> skips the web environment entirely for a non-web application context. <code>RANDOM_PORT</code> is the standard choice for true integration tests that need to exercise the real HTTP stack — filters, serialization, error handling — end to end.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+class OrderApiIntegrationTest {
+    @Autowired TestRestTemplate restTemplate; // hits a real, running embedded server
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="starter">
+    <dt id="starter">Starter<a class="headerlink" href="#starter" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A starter is a curated Maven or Gradle dependency descriptor — like <code>spring-boot-starter-web</code> or <code>spring-boot-starter-data-jpa</code> — that pulls in a compatible set of libraries for a particular purpose in one line, instead of hand-picking and version-matching each one. Adding a starter to the <a href="#classpath">classpath</a> is also what typically triggers the matching <a href="#auto-configuration">auto-configuration</a>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="static vs. instance initializer blocks">
+    <dt id="static-initialization-block">Static vs. instance initializer blocks<a class="headerlink" href="#static-initialization-block" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A <code>static { }</code> block runs once, the first time a class is loaded, before any instance is created — useful for one-time setup of static fields that a simple assignment can't express. An instance initializer block (<code>{ }</code> with no <code>static</code>) runs every time a constructor runs, right before the constructor's own body, after the superclass constructor has already completed — which makes the real, easy-to-miss initialization order: static blocks (once, at class-load time), then for each new instance: field initializers and instance blocks in source order, then the constructor body.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">class Config {
+    static final Map&lt;String, String&gt; DEFAULTS;
+    static {
+        DEFAULTS = new HashMap&lt;&gt;(); // runs once when Config is first loaded
+        DEFAULTS.put("timeout", "30");
+    }
+
+    { System.out.println("new instance being created"); } // runs on every "new Config()"
+
+    Config() { System.out.println("constructor body"); }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="streams api (intermediate vs. terminal operations)">
+    <dt id="streams-api">Streams API (intermediate vs. terminal operations)<a class="headerlink" href="#streams-api" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A stream pipeline is lazy: intermediate operations like <code>filter</code> and <code>map</code> just build up a description of the work and don't touch a single element until a terminal operation — <code>collect</code>, <code>forEach</code>, <code>count</code> — is called, which is what actually triggers the whole pipeline to run, one element at a time, front to back. This laziness is why calling <code>.filter(...)</code> alone does nothing observable, and why a stream can only be consumed once — trying to reuse it after a terminal operation throws <code>IllegalStateException</code>.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">Stream&lt;String&gt; names = list.stream().filter(s -&gt; s.startsWith("A")); // nothing has run yet
+
+long count = names.count(); // NOW the filter actually executes, once, element by element</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="string pool / interning">
+    <dt id="string-pool">String pool / interning<a class="headerlink" href="#string-pool" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>String literals are stored once in a special region of the heap called the string pool, so two literals with the same text — <code>"hello"</code> written twice anywhere in the program — refer to the exact same object, letting <code>==</code> appear to work for literal comparison. A string built at runtime with <code>new String("hello")</code> or concatenation is a separate heap object even if the contents match, which is exactly why comparing strings with <code>==</code> instead of <code>.equals()</code> is a classic, hard-to-spot bug: it works by coincidence for literals and silently fails for anything constructed dynamically.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">String a = "hello";
+String b = "hello";
+String c = new String("hello");
+
+System.out.println(a == b); // true — both point at the same pooled literal
+System.out.println(a == c); // false — c is a distinct heap object
+System.out.println(a.equals(c)); // true — always use equals() for content comparison</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="structured logging">
+    <dt id="structured-logging">Structured logging<a class="headerlink" href="#structured-logging" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Structured logging emits each log line as a machine-parseable record — JSON, typically — with fields like timestamp, level, and message as distinct keys, instead of one free-form text string a log aggregator has to parse with regular expressions. Spring Boot 3.4+ supports this natively via a <code>logging.structured.format</code> property, producing Elastic Common Schema or Logstash-compatible JSON without any extra logging library configuration, which is what makes searching and filtering logs in a tool like Elasticsearch or Datadog fast and reliable instead of best-effort.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">logging:
+  structured:
+    format:
+      console: ecs # emits each log line as one structured JSON object instead of free text</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="synchronized / reentrantlock">
+    <dt id="synchronized-and-locks">synchronized / ReentrantLock<a class="headerlink" href="#synchronized-and-locks" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>synchronized</code> acquires an object's intrinsic lock for the duration of a block or method, guaranteeing only one thread executes it at a time and — combined with the <a href="#java-memory-model">Java Memory Model</a> — that changes made inside become visible to the next thread that acquires the same lock. <code>ReentrantLock</code> does the same job explicitly rather than via language syntax, at the cost of a <code>finally</code> block to guarantee release, but adds what <code>synchronized</code> can't: a timed or interruptible <code>tryLock()</code>, and fairness options to avoid one thread perpetually winning the race for the lock.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">private final ReentrantLock lock = new ReentrantLock();
+
+void update() {
+    lock.lock();
+    try {
+        // critical section
+    } finally {
+        lock.unlock(); // must be explicit — unlike synchronized, nothing releases this automatically
+    }
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="task execution and scheduling (@async / @scheduled)">
+    <dt id="task-scheduling">Task execution and scheduling (@Async / @Scheduled)<a class="headerlink" href="#task-scheduling" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>@Async</code> runs a method on a separate thread from a task executor instead of the caller's thread, while <code>@Scheduled</code> runs a method repeatedly on a fixed delay, fixed rate, or cron expression — both need <code>@EnableAsync</code>/<code>@EnableScheduling</code>, which Spring Boot's auto-configuration provides once a suitable executor bean exists. Spring Boot auto-configures a sensible default <code>TaskExecutor</code> and <code>TaskScheduler</code>, which as of Spring Boot 3.2+ can run tasks on <a href="#virtual-threads">virtual threads</a> instead of platform threads.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Scheduled(fixedRate = 60_000)
+public void syncInventory() {
+    // runs every 60 seconds on the auto-configured TaskScheduler
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="test slice (@webmvctest, @datajpatest)">
+    <dt id="test-slice">Test slice (@WebMvcTest, @DataJpaTest)<a class="headerlink" href="#test-slice" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A test slice loads only the <a href="#bean">beans</a> relevant to one layer — <code>@WebMvcTest</code> boots just the web layer with mocked services, <code>@DataJpaTest</code> boots just the JPA layer against an in-memory database — instead of the full <code>@SpringBootTest</code> <a href="#application-context">container</a>. The trade-off mirrors the test pyramid: slice tests run in a fraction of the time of a full context load and pinpoint failures to one layer, at the cost of not proving the layers actually work together, which is what a smaller number of full <code>@SpringBootTest</code> integration tests are for.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@WebMvcTest(OrderController.class)
+class OrderControllerTest {
+
+    @Autowired MockMvc mockMvc;
+    @MockBean OrderService orderService; // web layer only — no real database
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="testcontainers">
+    <dt id="testcontainers">Testcontainers<a class="headerlink" href="#testcontainers" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Testcontainers spins up real, disposable Docker containers — an actual PostgreSQL, Kafka, or Redis instance — for the duration of a test run, instead of mocking the database or relying on a lightweight in-memory substitute like H2 that doesn't behave identically to production. Spring Boot's <code>@ServiceConnection</code> support wires the container's connection details into the application context automatically, so an integration test runs against the same database engine production uses, catching SQL-dialect bugs that an H2-based test would miss entirely.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@SpringBootTest
+@Testcontainers
+class OrderRepositoryTest {
+    @Container
+    @ServiceConnection
+    static PostgreSQLContainer&lt;?&gt; postgres = new PostgreSQLContainer&lt;&gt;("postgres:16");
+
+    // tests run against a real, throwaway Postgres instance, not an H2 stand-in
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="text blocks">
+    <dt id="text-blocks">Text blocks<a class="headerlink" href="#text-blocks" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A text block, delimited by <code>"""</code>, is a multi-line string literal that preserves formatting without a wall of escaped <code>\n</code> and <code>+</code> concatenation — its indentation is determined relative to the closing <code>"""</code>, which the compiler strips consistently across every line. They're plain <code>String</code> values with no special runtime type, which makes them a natural fit for embedding SQL, JSON, or HTML snippets directly in Java source.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">String json = """
+        {
+          "name": "%s",
+          "active": true
+        }
+        """.formatted(name);</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="threadlocal context propagation">
+    <dt id="thread-local-context">ThreadLocal context propagation<a class="headerlink" href="#thread-local-context" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Spring stores several kinds of "current request" state — the authenticated user in <code>SecurityContextHolder</code>, the current HTTP request in <code>RequestContextHolder</code> — in a <code>ThreadLocal</code>, so any code running on that thread can read it without it being passed as a parameter everywhere. The trade-off surfaces the moment work hops to a different thread: an <code>@Async</code> method, a reactive operator running on another event-loop thread, or manually spawning a thread all lose that context unless it's explicitly propagated, which is a frequent source of "why is the current user null here" bugs.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Async
+void sendNotification() {
+    // SecurityContextHolder.getContext() here is often EMPTY —
+    // this runs on a different thread than the one that had the security context set
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="transaction isolation levels">
+    <dt id="transaction-isolation">Transaction isolation levels<a class="headerlink" href="#transaction-isolation" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Isolation level controls how much one transaction can see of another transaction's uncommitted or concurrent changes, trading correctness against concurrency. <code>READ_COMMITTED</code> (most databases' default) prevents reading uncommitted data but still allows a value to change between two reads in the same transaction (a "non-repeatable read"); <code>REPEATABLE_READ</code> fixes that but still allows new rows to appear in a repeated range query (a "phantom read"); <code>SERIALIZABLE</code> prevents all of it by effectively running transactions as if one at a time, at the cost of far more locking and contention. Spring exposes this with <code>@Transactional(isolation = ...)</code>, though most applications never override the database's default.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Transactional(isolation = Isolation.SERIALIZABLE) // strongest guarantee, most contention
+void transferFunds(Account from, Account to, BigDecimal amount) { /* ... */ }</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="transaction propagation">
+    <dt id="transaction-propagation">Transaction propagation<a class="headerlink" href="#transaction-propagation" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Propagation decides what a <code>@Transactional</code> method does when it's called from inside another transaction. The default, <code>REQUIRED</code>, joins the caller's transaction so both share one commit/rollback outcome — if either fails, both roll back. <code>REQUIRES_NEW</code> suspends the caller's transaction and starts an independent one, so the inner unit can commit (e.g. an audit log) even if the outer one later rolls back. Propagation only takes effect through Spring's <a href="#proxy">proxy</a>, so it has no effect when a <code>@Transactional</code> method calls another <code>@Transactional</code> method on <code>this</code> directly.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">@Transactional // REQUIRED (default): joins the caller's transaction
+public void placeOrder(Order order) {
+    orderRepository.save(order);
+    auditLogService.record(order); // rolls back together with the order if this fails
+}
+
+@Transactional(propagation = Propagation.REQUIRES_NEW)
+public void record(Order order) {
+    // commits independently, even if placeOrder() later rolls back
+}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="try-with-resources / autocloseable">
+    <dt id="try-with-resources">try-with-resources / AutoCloseable<a class="headerlink" href="#try-with-resources" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A resource declared in the parentheses of a <code>try</code> — anything implementing <code>AutoCloseable</code> — gets its <code>close()</code> method called automatically when the block exits, whether normally or via an exception, in the reverse order the resources were declared. This replaces the classic, easy-to-get-wrong pattern of a <code>finally</code> block that has to null-check the resource and can itself throw, masking the original exception; try-with-resources instead attaches a masked exception as a "suppressed" exception on the original one instead of losing it.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">try (Connection conn = dataSource.getConnection();
+     PreparedStatement stmt = conn.prepareStatement(sql)) {
+    stmt.executeUpdate();
+} // conn and stmt are both closed automatically, in reverse order, even if executeUpdate() throws</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="twelve-factor app">
+    <dt id="twelve-factor-app">Twelve-factor app<a class="headerlink" href="#twelve-factor-app" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>The twelve-factor methodology is a set of principles for building applications that run reliably as disposable, horizontally-scaled processes in the cloud — config lives in environment variables rather than code, the same build is deployed unchanged across every environment, and the process treats logs as an event stream rather than managing log files itself. Spring Boot lines up with much of it out of the box: <a href="#externalized-configuration">externalized configuration</a> satisfies the config factor, an <a href="#executable-jar">executable jar</a> with no external runtime dependency satisfies the "build, release, run" separation, and stateless request handling satisfies disposability.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml"># Config from the environment, not hardcoded — factor III
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    password: ${DATABASE_PASSWORD}</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="type erasure">
+    <dt id="type-erasure">Type erasure<a class="headerlink" href="#type-erasure" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Type erasure means the compiler checks generic types like <code>List&lt;String&gt;</code> at compile time, then discards that information — at runtime, a <code>List&lt;String&gt;</code> and a <code>List&lt;Integer&gt;</code> are both just a <code>List</code>, and the JVM can't tell them apart. It exists because generics were added in Java 5 without breaking every class file compiled before it, but the cost is real: you can't do <code>new T()</code>, can't use <code>instanceof List&lt;String&gt;</code>, and two overloaded methods that only differ by generic type parameter won't even compile.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">List&lt;String&gt; strings = new ArrayList&lt;&gt;();
+List&lt;Integer&gt; ints = new ArrayList&lt;&gt;();
+System.out.println(strings.getClass() == ints.getClass()); // true — both are just List at runtime</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="var (local variable type inference)">
+    <dt id="var-type-inference">var (local variable type inference)<a class="headerlink" href="#var-type-inference" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>var</code> tells the compiler to infer a local variable's type from its initializer instead of writing it out — it's purely a compile-time convenience, not a dynamic or loosely-typed variable, so the inferred type is fixed forever once assigned and every usual type-checking rule still applies. It only works for local variables with an initializer present (never for fields, method parameters, or return types), and it can quietly hurt readability when the right-hand side doesn't make the type obvious at a glance.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">var orders = new ArrayList&lt;Order&gt;(); // inferred as ArrayList&lt;Order&gt;, not Object or "dynamic"
+orders.add(new Order());             // fully type-checked, same as writing it out explicitly</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="varargs">
+    <dt id="varargs">Varargs<a class="headerlink" href="#varargs" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A parameter declared as <code>String...</code> accepts zero, one, or many arguments and is really just syntactic sugar over an array — inside the method body it behaves exactly like <code>String[]</code>. Only one varargs parameter is allowed per method and it must come last, and mixing varargs with generics is a well-known trap: <code>List&lt;String&gt;... lists</code> compiles with an "unchecked" warning because arrays of generic types aren't reified, so the JVM can't actually enforce the element type at runtime.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">static int sum(int... numbers) { // equivalent to int[] numbers inside the method
+    int total = 0;
+    for (int n : numbers) total += n;
+    return total;
+}
+
+sum();           // 0 arguments — valid
+sum(1, 2, 3);    // varargs, called like normal arguments
+sum(new int[]{1, 2, 3}); // an array works too — same thing under the hood</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="virtual threads">
+    <dt id="virtual-threads">Virtual threads<a class="headerlink" href="#virtual-threads" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>Virtual threads, introduced by Project Loom in Java 21, are lightweight threads managed by the JVM rather than mapped one-to-one onto OS threads — millions can exist at once, and a blocking call parks the virtual thread instead of tying up a scarce OS thread. Spring Boot 3.2+ can run each request on its own virtual thread by setting a single property, letting ordinary blocking code — like a JDBC call — scale like non-blocking code without being rewritten reactively.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-yaml">spring:
+  threads:
+    virtual:
+      enabled: true</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="weakreference / softreference">
+    <dt id="weak-soft-references">WeakReference / SoftReference<a class="headerlink" href="#weak-soft-references" title="Link to this term">¶</a></dt>
+    <dd>
+      <p>A normal ("strong") reference keeps its object alive for garbage collection purposes no matter what; a <code>WeakReference</code> doesn't — the object it points to can be collected as soon as no strong references remain, which is what backs <code>WeakHashMap</code> and lets caches key on objects without preventing them from ever being freed. A <code>SoftReference</code> is a middle ground: the JVM is allowed to clear it, but in practice only does so under memory pressure, right before it would otherwise throw <code>OutOfMemoryError</code> — making it a common building block for memory-sensitive caches that should shrink automatically rather than crash the application.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">WeakReference&lt;byte[]&gt; weak = new WeakReference&lt;&gt;(new byte[1_000_000]);
+System.gc();
+System.out.println(weak.get()); // likely null — nothing else held a strong reference to the array</code></pre>
+    </details>
+    </dd>
+  </div>
+
+  <div class="term-entry" data-term="webclient">
+    <dt id="web-client">WebClient<a class="headerlink" href="#web-client" title="Link to this term">¶</a></dt>
+    <dd>
+      <p><code>WebClient</code> is Spring's non-blocking, reactive HTTP client, built to compose with WebFlux's <code>Mono</code>/<code>Flux</code> types and never block a thread waiting on a response. It replaces <code>RestTemplate</code>, which Spring has put in maintenance mode in favor of <code>WebClient</code> and <code>RestClient</code> (a synchronous, blocking-friendly wrapper over the same non-blocking core, added in Spring 6.1) — the choice between the two follows the same trade-off as the <a href="#reactive-vs-servlet">reactive vs. servlet stack</a> generally: <code>WebClient</code> inside reactive pipelines, <code>RestClient</code> inside ordinary blocking Spring MVC code.</p>
+      <details class="example">
+      <summary>Show example</summary>
+      <pre><code class="language-java">WebClient client = WebClient.create("https://api.example.com");
+
+Mono&lt;Order&gt; order = client.get()
+        .uri("/orders/{id}", orderId)
+        .retrieve()
+        .bodyToMono(Order.class);</code></pre>
+    </details>
+    </dd>
+  </div>
+  </dl>
+
+  <footer>
+    Generated from <code>terms/*.md</code> — add a file there and run <code>npm run build</code> to regenerate.
+  </footer>
+</div>
+<script>
+(function () {
+  var search = document.getElementById('search');
+  var entries = Array.prototype.slice.call(document.querySelectorAll('.term-entry'));
+  var visibleCount = document.getElementById('visible-count');
+
+  search.addEventListener('input', function () {
+    var query = search.value.trim().toLowerCase();
+    var visible = 0;
+    entries.forEach(function (entry) {
+      var matches = !query || entry.dataset.term.indexOf(query) !== -1 ||
+        entry.textContent.toLowerCase().indexOf(query) !== -1;
+      entry.classList.toggle('hidden', !matches);
+      if (matches) visible++;
+    });
+    visibleCount.textContent = visible;
+  });
+})();
+
+</script>
+</body>
+</html>
